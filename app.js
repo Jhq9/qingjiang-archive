@@ -1,6 +1,7 @@
 (function () {
-  const DATA = window.CASE_02;
-  const STORAGE_KEY = "qingjiang_archive_case02_v1";
+  const CASE_ORDER = ["case01", "case02", "case03", "case04", "case05"];
+  const CLEARED_KEY = "qingjiang_cleared_cases_v2";
+  const AUDIO = window.RetroAudio;
 
   const WINDOW_META = {
     "win-search": { label: "🔍 硬盘检索器" },
@@ -11,15 +12,42 @@
     "win-deduction": { label: "⚖️ 结案推理板" }
   };
 
-  // 默认状态
-  function createInitialState() {
-    const starterIds = DATA.documents.filter(d => d.starter).map(d => d.id);
+  let currentCaseId = "case02";
+  let DATA = window.CASES[currentCaseId];
+  let state = null;
+  let topZ = 100;
+
+  function getStorageKey(caseId) {
+    return `qingjiang_archive_${caseId}_v2`;
+  }
+
+  function loadClearedCases() {
+    try {
+      return JSON.parse(localStorage.getItem(CLEARED_KEY) || "[]");
+    } catch {
+      return [];
+    }
+  }
+
+  function markCaseCleared(caseId) {
+    const cleared = loadClearedCases();
+    if (!cleared.includes(caseId)) {
+      cleared.push(caseId);
+      try { localStorage.setItem(CLEARED_KEY, JSON.stringify(cleared)); } catch {}
+    }
+    updateTopIndicators();
+  }
+
+  function createInitialState(caseData) {
+    const starterIds = caseData.documents.filter(d => d.starter).map(d => d.id);
+    const firstBbs = caseData.documents.find(d => d.type === "bbs" && d.starter);
+    const firstNonBbs = caseData.documents.find(d => d.type !== "bbs" && d.starter);
     return {
       discoveredIds: starterIds,
       unlockedEncIds: [],
       revealedFolded: false,
-      currentThreadId: "thread_main",
-      currentFileId: "doc_readme",
+      currentThreadId: firstBbs ? firstBbs.threadId : Object.keys(caseData.bbsThreads)[0],
+      currentFileId: firstNonBbs ? firstNonBbs.id : starterIds[0],
       pinnedClues: [],
       freeNotes: "",
       answers: {},
@@ -29,22 +57,20 @@
     };
   }
 
-  let state = loadState();
-  let topZ = 100;
-
-  function loadState() {
+  function loadState(caseId) {
+    const caseData = window.CASES[caseId];
     try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (!raw) return createInitialState();
-      return Object.assign(createInitialState(), JSON.parse(raw));
+      const raw = localStorage.getItem(getStorageKey(caseId));
+      if (!raw) return createInitialState(caseData);
+      return Object.assign(createInitialState(caseData), JSON.parse(raw));
     } catch {
-      return createInitialState();
+      return createInitialState(caseData);
     }
   }
 
   function saveState() {
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      localStorage.setItem(getStorageKey(currentCaseId), JSON.stringify(state));
     } catch {}
     updateTopIndicators();
   }
@@ -58,10 +84,87 @@
   }
 
   function updateTopIndicators() {
+    document.getElementById("banner-case-title").textContent = DATA.title;
+    document.getElementById("tray-clock").textContent = DATA.clockText || "2003-07-22 23:14";
     document.getElementById("progress-indicator").textContent =
       `已发掘档案：${state.discoveredIds.length} / ${DATA.documents.length}`;
     document.getElementById("locked-groups-indicator").textContent =
       `推理锁定：${state.lockedGroups.length} / ${DATA.deductionGroups.length} 组`;
+    const clearedCount = loadClearedCases().length;
+    document.getElementById("cleared-cases-indicator").textContent =
+      `全案通关：${clearedCount} / ${CASE_ORDER.length}`;
+  }
+
+  // ==================== 案件大厅选择器 ====================
+  function renderCasePicker() {
+    const grid = document.getElementById("case-picker-grid");
+    const logEl = document.getElementById("boot-log");
+    const cleared = loadClearedCases();
+    grid.innerHTML = "";
+
+    CASE_ORDER.forEach(cid => {
+      const c = window.CASES[cid];
+      if (!c) return;
+      const isSelected = cid === currentCaseId;
+      const isCleared = cleared.includes(cid);
+
+      const card = document.createElement("div");
+      card.className = "case-card" + (isSelected ? " selected" : "");
+      card.innerHTML = `
+        <div class="case-card-top">
+          <span>${escapeHtml(c.year)} 年</span>
+          ${isCleared ? '<span class="case-cleared-badge">🏆 已破案</span>' : `<span>${escapeHtml(c.estimatedTime)}</span>`}
+        </div>
+        <div class="case-card-title">${escapeHtml(c.shortTitle)}</div>
+        <div class="case-card-meta">${escapeHtml(c.difficulty)}</div>
+      `;
+      card.onclick = () => {
+        AUDIO.playClick();
+        currentCaseId = cid;
+        DATA = window.CASES[cid];
+        state = loadState(cid);
+        renderCasePicker();
+      };
+      grid.appendChild(card);
+    });
+
+    logEl.innerHTML = (DATA.bootLogs || []).map(line => `<p>${escapeHtml(line)}</p>`).join("");
+  }
+
+  function mountCurrentCase(playDialup) {
+    DATA = window.CASES[currentCaseId];
+    state = loadState(currentCaseId);
+
+    // 清空搜索状态与结果
+    document.getElementById("search-input").value = "";
+    document.getElementById("search-status").textContent = "等待输入检索关键词...";
+    document.getElementById("search-results").innerHTML = "";
+
+    // 渲染本案快捷提示词
+    const tipsEl = document.getElementById("search-tips");
+    const hintCodes = (DATA.starterHints || []).map(h => `<code>${escapeHtml(h)}</code>`).join(" 或 ");
+    tipsEl.innerHTML = `提示：输入从线索中发现的人名、IP、地点进行深层检索。例如试试搜索 ${hintCodes}。`;
+    tipsEl.querySelectorAll("code").forEach(code => {
+      code.onclick = () => {
+        AUDIO.playClick();
+        document.getElementById("search-input").value = code.textContent;
+        runSearch(code.textContent);
+      };
+    });
+
+    renderAll();
+
+    // 关闭旧弹窗，打开默认双窗
+    document.getElementById("ending-modal").classList.add("hidden");
+    document.getElementById("boot-screen").classList.add("hidden");
+    Object.keys(WINDOW_META).forEach(closeWindow);
+    openWindow("win-files");
+    openWindow("win-search");
+
+    if (playDialup) {
+      AUDIO.playDialup();
+    }
+    showToast(`💾 已挂载：${DATA.title}`);
   }
 
   // ==================== 窗口管理器 ====================
@@ -100,7 +203,10 @@
         btn.className = "task-item";
         btn.dataset.win = winId;
         btn.textContent = WINDOW_META[winId].label;
-        btn.onclick = () => bringToFront(winId);
+        btn.onclick = () => {
+          AUDIO.playClick();
+          bringToFront(winId);
+        };
         bar.appendChild(btn);
       }
     });
@@ -131,10 +237,7 @@
       activeWin.style.top = `${y}px`;
     });
 
-    document.addEventListener("mouseup", () => {
-      activeWin = null;
-    });
-
+    document.addEventListener("mouseup", () => { activeWin = null; });
     document.querySelectorAll(".xp-window").forEach(win => {
       win.addEventListener("mousedown", () => bringToFront(win.id));
     });
@@ -166,7 +269,6 @@
     state.searchCount += 1;
     saveState();
 
-    // 搜索所有非加密锁定的文档
     const matches = DATA.documents.filter(doc => {
       if (doc.lockedBy && !state.unlockedEncIds.includes(doc.lockedBy)) return false;
       const kwMatch = (doc.keywords || []).some(k => k.toLowerCase().includes(q) || q.includes(k.toLowerCase()));
@@ -177,6 +279,7 @@
     });
 
     if (matches.length === 0) {
+      AUDIO.playError();
       statusEl.textContent = `未检索到包含 “${rawQuery}” 的扇区记录。提示：试试换一个更精准的人名、IP、网名或地点词。`;
       return;
     }
@@ -195,7 +298,10 @@
         </div>
         <button class="xp-btn small">打开档案</button>
       `;
-      card.querySelector("button").onclick = () => openDoc(doc.id);
+      card.querySelector("button").onclick = () => {
+        AUDIO.playClick();
+        openDoc(doc.id);
+      };
       resultsEl.appendChild(card);
     });
 
@@ -203,7 +309,10 @@
       (newlyFound > 0 ? `（成功恢复 ${newlyFound} 份隐藏扇区档案！）` : "。");
 
     if (newlyFound > 0) {
+      AUDIO.playSuccess();
       showToast(`🔍 成功恢复 ${newlyFound} 份隐藏档案！`);
+    } else {
+      AUDIO.playClick();
     }
   }
 
@@ -237,7 +346,7 @@
     discoveredBbs.forEach(d => {
       const opt = document.createElement("option");
       opt.value = d.threadId;
-      opt.textContent = d.title.replace("【论坛主帖】", "").replace("【论坛旧帖】", "").replace("【论坛热帖】", "");
+      opt.textContent = d.title.replace(/^【[^】]+】/, "");
       if (d.threadId === state.currentThreadId) opt.selected = true;
       sel.appendChild(opt);
     });
@@ -292,6 +401,7 @@
       const ipEl = div.querySelector("[data-search-ip]");
       if (ipEl) {
         ipEl.onclick = () => {
+          AUDIO.playClick();
           document.getElementById("search-input").value = post.ip;
           openWindow("win-search");
           runSearch(post.ip);
@@ -301,9 +411,10 @@
       const unfoldBtn = div.querySelector("[data-unfold]");
       if (unfoldBtn) {
         unfoldBtn.onclick = () => {
+          AUDIO.playSuccess();
           state.revealedFolded = true;
           saveState();
-          showToast("⚠️ 已从硬盘缓存恢复 34 楼被封禁原文！");
+          showToast("⚠️ 已从硬盘缓存恢复被封禁原文！");
           renderBbsThread(threadId);
         };
       }
@@ -311,6 +422,7 @@
       const pinBtn = div.querySelector("[data-pin]");
       if (pinBtn) {
         pinBtn.onclick = () => {
+          AUDIO.playClick();
           addPinnedClue(`[BBS #${post.floor}楼 ${post.author} | IP:${post.ip} | ${post.time}] ${post.content.slice(0, 58)}...`);
         };
       }
@@ -319,7 +431,7 @@
     });
   }
 
-  // ==================== 3. 已恢复档案浏览器 ====================
+  // ==================== 3. 已恢复档案与物证照片查看器 ====================
   function renderFilesSidebar() {
     const list = document.getElementById("files-list");
     list.innerHTML = "";
@@ -329,6 +441,7 @@
       item.className = "file-item" + (doc.id === state.currentFileId ? " active" : "");
       item.textContent = doc.title;
       item.onclick = () => {
+        AUDIO.playClick();
         state.currentFileId = doc.id;
         saveState();
         renderFilesSidebar();
@@ -336,6 +449,13 @@
       };
       list.appendChild(item);
     });
+  }
+
+  function openLightbox(title, src, caption) {
+    document.getElementById("lightbox-title").textContent = title;
+    document.getElementById("lightbox-img").src = src;
+    document.getElementById("lightbox-caption").textContent = caption || "";
+    document.getElementById("lightbox-modal").classList.remove("hidden");
   }
 
   function renderFileViewer(docId) {
@@ -347,7 +467,17 @@
     }
 
     let contentHtml = "";
-    if (doc.type === "table") {
+    if (doc.type === "image") {
+      contentHtml = `
+        <div class="evidence-photo-box">
+          <div class="evidence-photo-frame" id="btn-zoom-photo" title="点击放大查看高清原图">
+            <img src="${escapeHtml(doc.src)}" alt="${escapeHtml(doc.title)}" />
+          </div>
+          <div class="evidence-zoom-tip">🔎 点击照片可放大查看高清细节</div>
+          <div class="evidence-photo-caption">${escapeHtml(doc.caption || "")}</div>
+        </div>
+      `;
+    } else if (doc.type === "table") {
       const ths = doc.headers.map(h => `<th>${escapeHtml(h)}</th>`).join("");
       const trs = doc.rows.map(r => `<tr>${r.map(c => `<td>${escapeHtml(c)}</td>`).join("")}</tr>`).join("");
       contentHtml = `<table class="xp-table"><thead><tr>${ths}</tr></thead><tbody>${trs}</tbody></table>`;
@@ -377,7 +507,16 @@
       ${contentHtml}
     `;
 
+    const zoomBtn = viewer.querySelector("#btn-zoom-photo");
+    if (zoomBtn) {
+      zoomBtn.onclick = () => {
+        AUDIO.playClick();
+        openLightbox(doc.title, doc.src, doc.caption);
+      };
+    }
+
     viewer.querySelector("#btn-pin-doc").onclick = () => {
+      AUDIO.playClick();
       addPinnedClue(`[档案] ${doc.title}：${doc.summary}`);
     };
   }
@@ -398,7 +537,10 @@
           <div style="font-size:12px;color:#444;margin-bottom:8px;">${escapeHtml(enc.desc)}</div>
           <button class="xp-btn primary small">立即查看解密内容</button>
         `;
-        card.querySelector("button").onclick = () => openDoc(enc.unlockDocId);
+        card.querySelector("button").onclick = () => {
+          AUDIO.playClick();
+          openDoc(enc.unlockDocId);
+        };
       } else {
         card.innerHTML = `
           <div class="decrypt-title">🔒 ${escapeHtml(enc.name)}</div>
@@ -414,6 +556,7 @@
         const tryUnlock = () => {
           const val = input.value.trim().toLowerCase();
           if (enc.answer.includes(val)) {
+            AUDIO.playSuccess();
             state.unlockedEncIds.push(enc.id);
             discoverDoc(enc.unlockDocId);
             saveState();
@@ -421,12 +564,14 @@
             renderDecryptList();
             openDoc(enc.unlockDocId);
           } else {
+            AUDIO.playError();
             showToast("❌ 密码错误！请仔细翻阅论坛和档案中的细节。");
             input.select();
           }
         };
         btn.onclick = tryUnlock;
         input.addEventListener("keydown", e => {
+          AUDIO.playKey();
           if (e.key === "Enter") tryUnlock();
         });
       }
@@ -458,6 +603,7 @@
         div.className = "pinned-item";
         div.innerHTML = `<span>${escapeHtml(clue)}</span><button class="xp-btn small" title="删除">×</button>`;
         div.querySelector("button").onclick = () => {
+          AUDIO.playClick();
           state.pinnedClues.splice(idx, 1);
           saveState();
           renderNotebook();
@@ -504,6 +650,7 @@
 
       card.querySelectorAll("select").forEach(sel => {
         sel.onchange = () => {
+          AUDIO.playClick();
           state.answers[sel.dataset.qid] = sel.value;
           saveState();
         };
@@ -515,17 +662,20 @@
           const allFilled = group.questions.every(q => state.answers[q.id]);
           const statusEl = card.querySelector(`#status-${group.id}`);
           if (!allFilled) {
+            AUDIO.playError();
             statusEl.textContent = "请先填完本组全部 3 项！";
             statusEl.className = "group-status err";
             return;
           }
           const allCorrect = group.questions.every(q => state.answers[q.id] === q.correct);
           if (allCorrect) {
+            AUDIO.playSuccess();
             state.lockedGroups.push(group.id);
             saveState();
             showToast(`✅ 【${group.title}】三联校验通过并锁定！`);
             renderDeductionBoard();
           } else {
+            AUDIO.playError();
             state.wrongChecks += 1;
             saveState();
             statusEl.textContent = "✖ 存在错误推论（三联机制不提示具体哪一项，请复核证据）";
@@ -540,60 +690,93 @@
   }
 
   function submitFinalCase() {
+    const totalGroups = DATA.deductionGroups.length;
     const lockedCount = state.lockedGroups.length;
-    const hasZip = state.unlockedEncIds.includes("enc_zip");
+    const allEncryptedUnlocked = DATA.encryptedFiles.every(e => state.unlockedEncIds.includes(e.id));
+
     const badge = document.getElementById("ending-badge");
     const title = document.getElementById("ending-title");
     const text = document.getElementById("ending-text");
     const stats = document.getElementById("ending-stats");
+    const nextBtn = document.getElementById("btn-next-case");
 
-    if (lockedCount === 3 && hasZip) {
-      badge.textContent = "真结局 S · 沉冤得雪";
-      badge.className = "ending-badge true-end";
-      title.textContent = "《2003清江大案告破：水泵房的微光》";
-      text.textContent =
+    let isTrueEnd = false;
+
+    if (currentCaseId === "case02") {
+      // 保留档案 02 专属 5 结局分支
+      const hasZip = state.unlockedEncIds.includes("enc_zip");
+      if (lockedCount === totalGroups && hasZip) {
+        isTrueEnd = true;
+        badge.textContent = "真结局 S · 沉冤得雪";
+        badge.className = "ending-badge true-end";
+        title.textContent = "《2003清江大案告破：水泵房的微光》";
+        text.textContent =
 `根据你提交的完整证据链与解密后的《红梅厂内部账目》，清江市刑侦支队连夜突袭红梅机械厂西侧废弃水泵房地下室，成功解救出被关押的林建国、周慧珍、林小满一家三口。
 
-铁证如山之下，财务科长陈志强与后勤电工赵大勇对其挪用 180 万元改制公款、设局断电录音骗门、冒充发帖掩盖罪行的犯罪事实供认不讳。
-
-多年后，清江热线 BBS 早已关闭，但那条 34 楼被折叠的回帖，始终被老清江人铭记。你不仅还原了一桩悬案，更在字缝里听见了那个 17 岁女孩最后的呼救。`;
-    } else if (lockedCount === 3 && !hasZip) {
-      badge.textContent = "结局 A · 证据不足";
-      badge.className = "ending-badge";
-      title.textContent = "《功亏一篑：缺失的致命账本》";
-      text.textContent =
-`你的逻辑推演完全正确，警方也迅速控制了陈志强与赵大勇。但由于你未能破译【红梅厂_内部加密账目.zip】，缺少挪用 180 万公款的原始电子铁证，陈志强在审讯中百般抵赖，案件陷入漫长拉锯。
-
-提示：返回桌面【加密文件库】，结合 34 楼缓存暗语与 7月2日旧帖，解开压缩包即可达成真结局 S！`;
-    } else if (state.answers["q2_2"] === "同班同学阿凯" || state.answers["q3_2"] === "林小满与同学的情感纠纷") {
-      badge.textContent = "坏结局 B · 落入红鲱鱼陷阱";
-      badge.className = "ending-badge bad-end";
-      title.textContent = "《草率结案：被误解的“离家出走”》";
-      text.textContent =
-`你轻信了论坛 23 楼的八卦与报纸上的猜测，将这起恶性绑架案草率定性为“少女负气离家出走”。
-
-警方撤销了紧急搜救，林小满一家彻底从清江市消失。而财务科长陈志强顺利通过了厂里的改制审计，不久后举家迁往外地……
-
-提示：去硬盘检索器搜搜【阿凯】或【218.75.88.19】，你会发现完全不同的真相。`;
-    } else if (lockedCount >= 1) {
-      badge.textContent = "坏结局 C · 抓小放大";
-      badge.className = "ending-badge bad-end";
-      title.textContent = "《替罪羊：幕后黑手逍遥法外》";
-      text.textContent =
-`你只查清了部分表象（如电工赵大勇的异常行为），却没能顺着 IP 和账目挖出真正的幕后主谋。赵大勇一人扛下了所有罪名，真正的黑手依然隐身在红梅厂的阴影里。
-
-提示：请完成全部 3 组【三联锁定】校验并解密加密压缩包，再提交结案报告！`;
+铁证如山之下，财务科长陈志强与后勤电工赵大勇对挪用 180 万元改制公款、设局断电录音骗门、冒充发帖掩盖罪行的事实供认不讳。但审讯中陈志强眼神闪烁——180 万流入的【宏达贸易】，背后究竟还藏着谁？答案指向 2004 年的【档案 03】！`;
+      } else if (lockedCount === totalGroups && !hasZip) {
+        badge.textContent = "结局 A · 证据不足";
+        badge.className = "ending-badge";
+        title.textContent = "《功亏一篑：缺失的致命账本》";
+        text.textContent = "你的逻辑推演完全正确，但未解开【红梅厂_内部加密账目.zip】，缺少挪用 180 万公款的原始铁证。请回到【加密文件库】结合 34 楼缓存暗语破密！";
+      } else if (state.answers["q2_2"] === "同班同学阿凯" || state.answers["q3_2"] === "林小满与同学的情感纠纷") {
+        badge.textContent = "坏结局 B · 落入红鲱鱼陷阱";
+        badge.className = "ending-badge bad-end";
+        title.textContent = "《草率结案：被误解的“离家出走”》";
+        text.textContent = "你轻信了论坛 23 楼的八卦，将恶性绑架案草率定性为“少女离家出走”。去硬盘检索器搜搜【阿凯】或【218.75.88.19】，你会发现完全不同的真相。";
+      } else if (lockedCount >= 1) {
+        badge.textContent = "坏结局 C · 抓小放大";
+        badge.className = "ending-badge bad-end";
+        title.textContent = "《替罪羊：幕后黑手逍遥法外》";
+        text.textContent = "你只查清了部分表象，却没能挖出真正的幕后主谋。请完成全部 3 组【三联锁定】校验并解密加密压缩包！";
+      } else {
+        badge.textContent = "坏结局 D · 悬案封存";
+        badge.className = "ending-badge bad-end";
+        title.textContent = "《又一桩无解的都市传说》";
+        text.textContent = "你的结案报告缺乏核心实证。打开【硬盘检索器】，试着搜索 402、赵大勇、红梅厂、夏夜听风 等关键词！";
+      }
     } else {
-      badge.textContent = "坏结局 D · 悬案封存";
-      badge.className = "ending-badge bad-end";
-      title.textContent = "《又一桩无解的都市传说》";
-      text.textContent =
-`你的结案报告缺乏核心实证，三联校验无一通过。清江热线上的“午夜叫门”最终沦为茶余饭后的灵异谈资，再也没有人去翻看那块发烫的老硬盘。
-
-提示：打开【硬盘检索器】，试着搜索 402、赵大勇、红梅厂、夏夜听风 等关键词，真正的好戏才刚刚开始！`;
+      // 档案 01 / 03 / 04 / 终章 05 通用结局逻辑
+      const ends = DATA.endings;
+      if (lockedCount === totalGroups && allEncryptedUnlocked) {
+        isTrueEnd = true;
+        badge.textContent = ends.trueEnd.badge;
+        badge.className = "ending-badge true-end";
+        title.textContent = ends.trueEnd.title;
+        text.textContent = ends.trueEnd.text;
+      } else if (lockedCount === totalGroups && !allEncryptedUnlocked) {
+        badge.textContent = ends.missingZip.badge;
+        badge.className = "ending-badge";
+        title.textContent = ends.missingZip.title;
+        text.textContent = ends.missingZip.text;
+      } else {
+        badge.textContent = ends.badEnd.badge;
+        badge.className = "ending-badge bad-end";
+        title.textContent = ends.badEnd.title;
+        text.textContent = ends.badEnd.text;
+      }
     }
 
-    stats.textContent = `本次调查统计：发掘档案 ${state.discoveredIds.length}/${DATA.documents.length} | 检索次数 ${state.searchCount} | 三联校验通过 ${lockedCount}/3 | 误判次数 ${state.wrongChecks}`;
+    if (isTrueEnd) {
+      AUDIO.playSuccess();
+      markCaseCleared(currentCaseId);
+    } else {
+      AUDIO.playError();
+    }
+
+    const curIdx = CASE_ORDER.indexOf(currentCaseId);
+    if (isTrueEnd && curIdx < CASE_ORDER.length - 1) {
+      nextBtn.classList.remove("hidden");
+      nextBtn.onclick = () => {
+        AUDIO.playClick();
+        currentCaseId = CASE_ORDER[curIdx + 1];
+        mountCurrentCase(true);
+      };
+    } else {
+      nextBtn.classList.add("hidden");
+    }
+
+    stats.textContent = `本次调查统计：发掘档案 ${state.discoveredIds.length}/${DATA.documents.length} | 检索次数 ${state.searchCount} | 三联校验通过 ${lockedCount}/${totalGroups} | 误判次数 ${state.wrongChecks}`;
     document.getElementById("ending-modal").classList.remove("hidden");
   }
 
@@ -605,72 +788,125 @@
       .replace(/"/g, "&quot;");
   }
 
+  // ==================== 音效托盘同步 ====================
+  function updateAudioTrayUI() {
+    const rainBtn = document.getElementById("btn-tray-rain");
+    const sfxBtn = document.getElementById("btn-tray-sfx");
+    rainBtn.textContent = AUDIO.isRainOn() ? "🌧️ 夜雨:开" : "🌧️ 夜雨:关";
+    rainBtn.classList.toggle("active", AUDIO.isRainOn());
+    sfxBtn.textContent = AUDIO.isSfxOn() ? "🔊 音效:开" : "🔇 音效:关";
+    sfxBtn.classList.toggle("active", AUDIO.isSfxOn());
+  }
+
   // ==================== 初始化绑定 ====================
   function init() {
+    state = loadState(currentCaseId);
     initDragging();
+    renderCasePicker();
 
     document.getElementById("btn-enter-desktop").onclick = () => {
-      document.getElementById("boot-screen").classList.add("hidden");
-      openWindow("win-files");
-      openWindow("win-search");
+      const wantRain = document.getElementById("chk-boot-rain").checked;
+      if (wantRain && !AUDIO.isRainOn()) {
+        AUDIO.startRain();
+      }
+      updateAudioTrayUI();
+      mountCurrentCase(wantRain);
+    };
+
+    document.getElementById("btn-switch-case").onclick = () => {
+      AUDIO.playClick();
+      renderCasePicker();
+      document.getElementById("boot-screen").classList.remove("hidden");
+    };
+
+    document.getElementById("start-btn").onclick = () => {
+      AUDIO.playClick();
+      renderCasePicker();
+      document.getElementById("boot-screen").classList.remove("hidden");
     };
 
     document.querySelectorAll(".desktop-icon").forEach(icon => {
       icon.onclick = () => {
-        const target = "win-" + icon.dataset.open;
-        openWindow(target);
+        AUDIO.playClick();
+        openWindow("win-" + icon.dataset.open);
       };
     });
 
     document.querySelectorAll("[data-close], [data-min]").forEach(btn => {
-      btn.onclick = () => closeWindow(btn.dataset.close || btn.dataset.min);
+      btn.onclick = () => {
+        AUDIO.playClick();
+        closeWindow(btn.dataset.close || btn.dataset.min);
+      };
     });
 
-    document.getElementById("start-btn").onclick = () => {
-      openWindow("win-search");
-      showToast("💡 提示：在硬盘检索器输入线索关键词，挖出全部 14 份档案！");
+    // 托盘音效控制
+    document.getElementById("btn-tray-dialup").onclick = () => {
+      AUDIO.playDialup();
+      showToast("📞 正在模拟 2003 年 56k 拨号上网连接...");
+    };
+    document.getElementById("btn-tray-rain").onclick = () => {
+      const on = AUDIO.toggleRain();
+      updateAudioTrayUI();
+      showToast(on ? "🌧️ 已开启阴雨夜晚白噪音" : "🌧️ 已关闭夜雨白噪音");
+    };
+    document.getElementById("btn-tray-sfx").onclick = () => {
+      const on = AUDIO.toggleSfx();
+      updateAudioTrayUI();
+      showToast(on ? "🔊 已开启复古点击/键盘音效" : "🔇 已关闭点击/键盘音效");
     };
 
     // 搜索绑定
     const searchInput = document.getElementById("search-input");
     document.getElementById("btn-do-search").onclick = () => runSearch(searchInput.value);
     searchInput.addEventListener("keydown", e => {
+      AUDIO.playKey();
       if (e.key === "Enter") runSearch(searchInput.value);
-    });
-    document.querySelectorAll(".search-tips code").forEach(code => {
-      code.onclick = () => {
-        searchInput.value = code.textContent;
-        runSearch(code.textContent);
-      };
     });
 
     // BBS 切换帖
     document.getElementById("bbs-thread-select").onchange = e => {
+      AUDIO.playClick();
       state.currentThreadId = e.target.value;
       saveState();
       renderBbsThread(state.currentThreadId);
     };
 
-    // 自由笔记自动保存
-    document.getElementById("free-notes").addEventListener("input", e => {
+    // 自由笔记自动保存 + 键盘音
+    const notesEl = document.getElementById("free-notes");
+    notesEl.addEventListener("keydown", () => AUDIO.playKey());
+    notesEl.addEventListener("input", e => {
       state.freeNotes = e.target.value;
       saveState();
     });
 
+    // 看图弹窗关闭
+    document.getElementById("btn-close-lightbox").onclick = () => {
+      AUDIO.playClick();
+      document.getElementById("lightbox-modal").classList.add("hidden");
+    };
+    document.getElementById("lightbox-modal").onclick = e => {
+      if (e.target.id === "lightbox-modal") {
+        document.getElementById("lightbox-modal").classList.add("hidden");
+      }
+    };
+
     // 结案按钮
     document.getElementById("btn-submit-case").onclick = submitFinalCase;
     document.getElementById("btn-close-ending").onclick = () => {
+      AUDIO.playClick();
       document.getElementById("ending-modal").classList.add("hidden");
     };
     document.getElementById("btn-reset-game").onclick = () => {
-      localStorage.removeItem(STORAGE_KEY);
-      state = createInitialState();
+      AUDIO.playClick();
+      localStorage.removeItem(getStorageKey(currentCaseId));
+      state = createInitialState(DATA);
       saveState();
       renderAll();
       document.getElementById("ending-modal").classList.add("hidden");
       showToast("🔄 已重置本案进度！");
     };
 
+    updateAudioTrayUI();
     renderAll();
   }
 
