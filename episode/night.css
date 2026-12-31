@@ -1,0 +1,98 @@
+#stage{animation:appear .4s}
+button{touch-action:manipulation}
+button.primary{color:#181f1d}
+#tools button,.mini{background:#081415e6}
+#shade{background:linear-gradient(#02090dd9,transparent 18%,transparent 62%,#02090de5),radial-gradient(transparent 45%,#02090d88)}
+.cover h1{font-size:clamp(50px,6.3vw,120px)}
+.cover .tag{margin-bottom:3vh}
+.cover p{max-width:490px;margin-bottom:4vh;color:#dad8ca}
+.cover a{color:inherit;text-decoration:none}
+.cover nav{margin:1.3em 0}
+.cover small{letter-spacing:.08em}
+.desk{position:absolute;bottom:0;left:0;right:0;padding:7vh 9vw;background:linear-gradient(0deg,#02090ffe 16%,#02090fd1 70%,transparent);max-height:94dvh;overflow:auto}
+.desk .lead{max-width:38em;font-size:clamp(20px,1.85vw,32px)}
+.desk nav{margin-top:20px}
+.desk button:not(.primary){background:#081719a6}
+.desk .tag{display:inline-block;background:#071518c9;padding:3px 10px}
+#layer{padding:8vh 2vw 3vh}
+.panel{max-height:87vh;padding:clamp(16px,2.3vw,36px);width:min(820px,96vw);border-top:2px solid #b3a37a}
+.panel .top{margin-bottom:12px;padding-bottom:10px}
+.panel h2{font-size:clamp(24px,2.3vw,36px)}
+.panel small,.desk small{letter-spacing:.06em}
+.paper{font-family:'FangSong','STFangsong',serif;line-height:1.65;margin:12px 2px;padding:16px 22px}
+.paper .tag{color:#764835}
+.paper b{color:#762f27}
+.paper h3{margin:0 0 6px}
+#clue:empty{display:none}
+li{margin-bottom:9px}
+.slip{width:min(95%,370px);margin:18px auto;background:repeating-linear-gradient(105deg,#76211308 0 1px,transparent 1px 5px),#e4ca99;position:relative;border:1px solid #b59469;outline:4px solid #e4ca99;color:#653825;padding:12px;transform:rotate(-1.6deg);box-shadow:1px 6px 15px #0008}
+.slip .serial{color:#9b301f;letter-spacing:3px;font:bold 22px monospace}
+.slip strong{font-size:20px;letter-spacing:2px}
+.slip .mark{border:2px solid #a73320b5;border-radius:50%;padding:2px 10px;transform:rotate(-11deg);font-size:14px}
+.slip hr{border:0;border-bottom:1px dashed #854c2e}
+.slip:after{content:'';height:14px;width:14px;background:#132325;position:absolute;left:18%;bottom:2px;border-radius:50%}
+.route{background:linear-gradient(20deg,#0b171a,#233734);border:1px solid #475956;padding:4px 8px}
+.route svg{width:100%;display:block}
+.route text{font:15px "Microsoft YaHei",sans-serif;fill:#e8dfc9;letter-spacing:1px}
+.route .road{fill:none;stroke:#485655;stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
+.route .active{stroke:#e5b66b;stroke-width:4;stroke-dasharray:7 5}
+.route .stop{fill:#192425;stroke:#ffe3ad;stroke-width:2}
+.route .river{stroke:#315859;fill:none;stroke-width:30;opacity:.48}
+.route #bus{transition:transform .32s ease-out}
+.route input{margin:10px 0 4px}
+.route .row{padding:0 8px}
+.route .row button{padding:3px 8px}
+.sheet{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.sheet button{padding:10px 5px;text-align:center;letter-spacing:0}
+.sheet small{display:block;letter-spacing:0}
+.sheet .chosen{background:#dab06324;border-color:var(--gold)}
+.metal{padding:18px;color:#d9d6c8;letter-spacing:.12em;text-shadow:0 1px #000;border-radius:5px;background:repeating-linear-gradient(#fff1 0px 1px,transparent 1px 4px),linear-gradient(120deg,#202727,#48524d,#182020);box-shadow:inset 0 0 0 2px #707164,inset 0 0 0 7px #262c29;margin:16px auto;max-width:440px;text-align:center}
+.metal code{padding:3px 16px;background:#1a2020;color:#e2ceb1;font-size:1.2em}
+#dust{width:100%;display:block;touch-action:none;cursor:crosshair;box-shadow:0 5px 15px #0006;margin:18px 0;transform:rotate(-.5deg)}
+#dust:focus{outline:2px solid var(--gold)}
+#reading{height:5.6em;line-height:1.7;white-space:pre-line;margin-top:6px;font-size:14px}
+.control{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.control input{color:var(--gold);background:#061416;border:1px solid #80745b;font:22px monospace;letter-spacing:4px;padding:9px;width:138px;text-align:center}
+.lamp{display:inline-block;width:6px;height:6px;background:#ffc669;box-shadow:0 0 10px #ff803c;border-radius:50%;margin-right:8px}
+.pin:focus-visible span{outline:2px solid var(--gold)}
+footer nav{gap:6px}
+footer{padding:8px 12px}
+.tagline{color:#92b8ae;margin-top:10px}
+@media(max-width:680px){
+ .cover{padding:10vh 6vw 4vh}
+ .cover h1{font-size:clamp(32px,10vw,54px)}
+ .cover p{font-size:15px}
+ .panel{font-size:15px}
+ .panel .top{flex-wrap:nowrap}.panel .top button{flex-shrink:0}
+ .panel .tag{font-size:11px}
+ .desk{padding:18vh 5vw 5vh;max-height:98dvh}
+ .desk .lead{font-size:19px}
+ .desk nav{gap:6px}
+ .desk button{font-size:14px;padding:8px 10px}
+ .sheet button{font-size:14px}.sheet small{font-size:11px}
+ .route text{font-size:20px}
+ .route .row{gap:4px}
+ .slip{font-size:14px}
+ .slip strong{font-size:16px}
+ .slip .serial{font-size:17px}
+ .control input{font-size:18px}
+ footer nav{width:100%;justify-content:space-between}
+ .paper{padding:12px}
+}
+@media(max-height:570px){.desk{padding:9vh 4vw 3vh}.desk .lead{font-size:18px}.cover{align-items:start;padding-top:9vh}.cover p{margin:4px 0}#layer{padding-top:11vh}.panel{max-height:85vh}}
+@media(prefers-reduced-motion:reduce){.route #bus{transition:none}}
+@media(max-aspect-ratio:1/1){
+ #set[data-image=ride]{background-position:94% center}
+ #set[data-image=bus]{background-position:71% center}
+ #set[data-image=lathe]{background-position:76% center}
+ .location{background:linear-gradient(transparent 40%,#040e12e0 72%,#050c10)}
+ .location .interact{position:absolute;left:4%;right:4%;bottom:22%;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+ .location .pin{position:static;transform:none;display:flex;gap:10px;align-items:center;justify-content:center;background:#071418cb;border:1px solid #dfc18a63;min-height:46px;font-size:14px}
+ .location .pin:before{margin:0;width:6px;height:6px}
+ .location .pin span{border:0;background:none}
+ .location footer nav button{font-size:13px;padding:6px}
+ .location header{display:block;top:8%}
+ .location header small{display:block}
+ .cover{background:linear-gradient(90deg,#010a0ed9,#010a0e40)}
+}
+@media(max-width:370px){footer nav{gap:0}.location footer nav button{padding:4px}}

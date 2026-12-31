@@ -1,0 +1,56 @@
+.caseDesk{width:min(1120px,97vw);height:min(790px,94dvh);padding:0;border:1px solid #687574;background:#0d191c;color:#e9dfca;overflow:hidden;box-shadow:0 18px 80px #000a;font:15px/1.65 'Microsoft YaHei',sans-serif}
+.caseDesk::backdrop{background:#030810cf;backdrop-filter:blur(6px)}
+.dcTop,.dcTools,.dcList nav,.dcSide form{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.dcTop{justify-content:space-between;padding:9px 14px;height:66px;border-bottom:1px solid #596464}
+.caseDesk button{border:1px solid #7c887970;padding:6px 11px;letter-spacing:0}
+.caseDesk button:hover,.caseDesk .lit{border-color:var(--gold);color:var(--gold);background:#95816025}
+.caseDesk .gold{background:#edc47e;color:#122323}
+.dcBody{height:calc(100% - 66px);overflow:auto}
+.dcList{padding:24px;max-width:820px;margin:auto}
+.dcList .options button{padding:12px}
+.dcList article,.dcSide article{border-top:1px solid #d4d2b539;margin-top:14px;padding:14px 4px}
+.dcWall{height:100%;display:grid;grid-template-columns:minmax(0,1fr) clamp(300px,32%,375px)}
+.dcSide{padding:18px;overflow:auto}
+.dcSide input{min-width:0;flex:1;background:#091213;border:1px solid #49625b;font:inherit;padding:7px;color:var(--ink)}
+.dcSide form{margin-bottom:12px}
+.dcNotice{color:var(--green)}
+.dcMap{overflow:auto;overscroll-behavior:contain;background:radial-gradient(#b09a6535 1px,transparent 1px) 0 0/19px 19px,#273533;scrollbar-color:#a39a7c #1f2b29}
+.dcSurface{width:708px;position:relative;min-height:100%}
+.dcSurface svg{position:absolute;width:100%;height:100%;pointer-events:none}
+.caseDesk .card{position:absolute;width:150px;height:76px;touch-action:none;user-select:none;background:linear-gradient(110deg,#efe2be,#ccba97);color:#362b22;box-shadow:1px 5px 9px #0007;padding:8px 4px;font: bold 15px/1.3 KaiTi,serif;cursor:grab;transition:none}
+.caseDesk .card:after{position:absolute;top:0;left:70px;content:'';width:10px;height:10px;border-radius:50%;background:#902f18;box-shadow:1px 2px 3px #331915aa}
+.caseDesk .card:hover,.caseDesk .selected{outline:3px solid #ffd894;background:#ffedbc;z-index:1}
+.caseDesk .selected:after{background:#118973}
+.caseDesk .card:active{z-index:3;cursor:grabbing}
+.caseDesk .card small{display:block;color:#78503f;font:12px monospace;margin:3px}
+@media(max-width:810px){
+.dcWall{display:grid;grid-template-columns:1fr;grid-template-rows:42% 58%}
+.dcMap{min-width:0}.dcSide{padding:10px 14px}
+.dcTop{padding:4px;height:52px}.dcTop nav{gap:3px}
+.dcBody{height:calc(100% - 52px)}.caseDesk button{padding:5px 8px;font-size:14px}
+.dcList{padding:14px}.dcList article{padding:8px 0}
+.dcSide p{margin:6px 0}
+footer nav{gap:1px!important}
+footer nav button{font-size:12px!important;letter-spacing:0;padding:5px!important}
+}
+@media(min-width:811px){footer button[data-case-launch]{color:#f5cd8a}}
+
+.caseDesk .nmBook{max-width:720px;line-height:1.85;white-space:pre-line}
+.nmBook h2,.nmBook h3{color:#efce92;margin:8px 0;font-family:KaiTi,serif}
+.nmBook p{margin:12px 0}
+.nmBook small{color:#b5c5be}
+.nmBook nav{margin:12px 0}
+.caseDesk .nmBook button{padding:10px 14px;text-align:left;white-space:normal}
+.nmPaper{background:repeating-linear-gradient(transparent 0 29px,#805f3b30 29px 30px),#e7d7b5;color:#39291f;padding:15px 22px;font:16px/30px KaiTi,serif;box-shadow:0 6px 14px #0005;border-left:5px solid #8a4337}
+.nmBook [role=status]{color:#ffd698}
+@media(max-width:480px){
+.caseDesk .dcTop button{font-size:13px;padding:6px 5px}
+.caseDesk .dcTop nav{display:flex;gap:2px}
+.caseDesk .dcTop{flex-wrap:nowrap}
+.nmBook nav button{width:100%}
+}
+.nmDial,.nmLamp{padding:14px;background:#061012;border:1px solid #4e6462;border-radius:4px;color:#b7dbbf;font:15px/1.8 Consolas,monospace}
+.nmDial input{display:block;width:100%;margin:16px 0;accent-color:#efce92}
+.nmLamp{display:flex;align-items:center;gap:16px;margin:14px 0;background:linear-gradient(90deg,#031014,#051015e8),url(tower.jpg) center 58%/cover}
+.nmLamp.on{background:linear-gradient(90deg,#21160eee,#51370c55),url(tower.jpg) center 58%/cover;color:#fff5c0;text-shadow:0 1px 4px black}
+.nmLamp button{flex-shrink:0}

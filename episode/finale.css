@@ -1,0 +1,35 @@
+*{box-sizing:border-box}
+:root{background:#071316;color:#e8e2cd;font:16px/1.8 "Microsoft YaHei",sans-serif;--gold:#f4cc86;--rule:#acb7aa61}
+body{margin:0;min-height:100dvh;padding-bottom:48px}
+body:before{position:fixed;content:"";inset:0;background:linear-gradient(90deg,#021013f7,#061316c4 52%,#04131755),linear-gradient(0deg,#051114,transparent 70%),var(--scene) center/cover;z-index:-1}
+header,main{width:min(1080px,92%);margin:auto}
+header,nav{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+header{justify-content:space-between;padding:16px 0;border-bottom:1px solid var(--rule);margin-bottom:6vh}
+main{animation:fade .35s ease-out}
+@keyframes fade{from{opacity:.15}}
+section{max-width:690px}
+h1,h2,blockquote{font-family:STKaiti,KaiTi,serif;font-weight:normal;line-height:1.4}
+h1{font-size:clamp(30px,4.3vw,60px);margin:12px 0 22px}
+h2{font-size:26px;margin:8px 0}
+small,summary{font-size:14px;letter-spacing:.08em;color:var(--gold)}
+button,a{color:inherit;font:inherit;cursor:pointer;text-decoration:none}
+button,.link{padding:10px 17px;border:1px solid var(--rule);text-align:left;background:#0b2023cc}
+button:hover,a:hover,button:focus-visible,summary:hover{color:var(--gold);border-color:var(--gold)}
+button.primary{background:#ebc88a;color:#122023}
+button:disabled{opacity:.55;cursor:default}
+header button{font-size:13px;padding:4px 12px}
+nav,details,.paper{margin:20px 0}
+summary{cursor:pointer}
+blockquote{font-size:clamp(21px,2.1vw,28px);margin:20px 0;padding-left:18px;border-left:3px solid #bd7452}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.grid button{display:flex;flex-direction:column;gap:4px;background:linear-gradient(90deg,#071316ed,#08151798),var(--photo) center/cover;min-height:156px;padding:18px}
+.grid span{font-size:14px;color:#d0dbd1}
+.paper{background:#e6d8bc;color:#362b23;box-shadow:0 12px 35px #0006;border-left:5px solid #9f4a39;padding:16px 24px;font:18px/1.8 KaiTi,serif}
+.paper p{margin:7px 0}
+.paper b{color:#843a28}
+.row{padding:13px 0;border-bottom:1px solid var(--rule)}
+.row a{color:var(--gold);margin-right:16px}
+#notice{position:fixed;bottom:3vh;left:50%;transform:translateX(-50%);background:#f6deac;color:#271c14;width:min(480px,90%);box-shadow:0 4px 32px #000;padding:14px;pointer-events:none}
+#notice:empty{display:none}
+@media(max-width:650px){header{margin-bottom:24px}.grid{grid-template-columns:1fr;gap:8px}.grid button{min-height:auto;padding:12px}nav button{width:100%}.paper{padding:12px}h2{font-size:22px}}
+@media(prefers-reduced-motion:reduce){main{animation:none}}

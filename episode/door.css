@@ -1,0 +1,32 @@
+.cover h1{font-size:clamp(36px,7.6vw,126px)}
+.cover nav a{text-decoration:none}
+#stage header{font-size:14px;letter-spacing:.09em}
+.bbs{background:#f4f2e8;color:#1b303e;font:15px/1.65 SimSun,serif;border:3px solid #344a64;margin-bottom:12px}
+.bbs h3{margin:0;padding:6px 12px;font:16px/1.7 SimSun,serif;background:#374e6d;color:white}
+.post{padding:12px;border-bottom:1px dashed #9c9d99}
+.post:nth-child(odd){background:#e1e8ee}
+.post b{color:#234887}.post em{color:#7c4025}
+.post small{color:#505962;font:12px monospace;letter-spacing:0}
+.post button{color:#204484;border:1px solid #8295a8;padding:3px 9px;font-size:13px}
+.scope{background:#071419;padding:10px 8px;border:1px solid #486565;margin:10px 0}
+.scope canvas{width:100%;height:138px;display:block}
+.scope input{margin:6px 0}
+.scope .row{gap:5px}.scope button{font-size:14px;padding:6px 8px}
+.scope time{font-size:17px}
+.circuit{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:12px 0;background:#283130;padding:10px;border:4px solid #47524d}
+.circuit button{display:grid;justify-items:center;gap:8px;font-size:15px;padding:8px}
+.circuit i{display:block;width:36px;height:56px;background:linear-gradient(#69716d 15%,#151c20 16% 50%,#a29982 51%);border:4px solid #111917}
+.circuit .chosen i{transform:rotate(180deg)}
+.circuit .chosen{color:#f5c66e;border-color:#f5c66e}
+.circuit small{font-size:12px}
+.cinema{overflow:auto}
+#stage .desk{background:linear-gradient(transparent,#060d10ec 40%)}
+#stage .lead{text-shadow:0 2px 9px black}
+@media(max-aspect-ratio:1/1){
+#set[data-image=hall]{background-position:72% center}
+#set[data-image=bed]{background-position:65% center}
+#stage.location footer{bottom:1%}
+.circuit button{padding:5px 1px;font-size:13px}
+.scope canvas{height:106px}
+.scope button{font-size:12px}
+}

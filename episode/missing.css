@@ -1,0 +1,71 @@
+
+#stage .cover h1{font-size:clamp(52px,7.3vw,124px);line-height:1.22;letter-spacing:.08em;margin:3vh 0}
+#stage .epilogue{background:linear-gradient(90deg,#040d10fa 0%,#040e11e8 35%,#040e1117 96%)}
+.epilogue .closing{max-width:620px;margin:auto 0}
+#stage .epilogue p{line-height:1.7;margin:12px 0}
+.web{background:#f1f6f7;color:#163540;border:4px double #81a3b8;font:16px/1.6 SimSun,serif;margin:14px 0}
+.web strong{display:block;padding:10px;color:white;letter-spacing:.12em;background:linear-gradient(90deg,#255987,#6b9eb9)}
+.web nav{background:#ccdfec;gap:4px}
+.web nav button{color:#27506e;padding:6px 10px}
+.web nav button.active,.web nav button:hover{background:#fff;text-decoration:underline}
+.post{padding:16px;display:flow-root}
+.post small{color:#883224}
+.lake{display:block;aspect-ratio:1.69;background:url(lake.jpg) center/cover;box-shadow:0 2px 8px #071b2380;border:4px solid #f7f2d9;width:100%}
+.post .lake{float:right;width:38%;margin:0 0 8px 18px}
+.compare,.probes,.sites6{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.compare .lake{margin-bottom:10px}
+.old{filter:sepia(.48) contrast(.95)}
+.old0{background:url(dock.jpg) left center/165%}
+.old2{background:url(yard.jpg) center/cover}
+.floor,.grid6{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:20px auto;max-width:560px}
+.floor{grid-template-columns:repeat(4,minmax(0,1fr))}.floor button{padding:7px 3px}.floor span{grid-column:1/-1;text-align:center;background:#385051;color:#e5d4b5}
+.floor button,.grid6 button{background:#132629;text-align:center;font:20px/2 monospace}
+.cctv,.tape6,.trace{background:repeating-linear-gradient(#0e201e 0 2px,#102824 2px 4px);color:#bbe1c9;border:1px solid #647f74;font:16px/1.6 monospace;box-shadow:inset 0 0 35px #020b0b;padding:15px;margin:12px auto}
+.cctv .person{text-align:center;margin:10px 2%;font-size:14px}
+.person i{display:block;position:relative;background:var(--coat);border-radius:26px 26px 0 0;width:58px;height:28px;box-shadow:inset 0 0 0 1px #738782;margin:24px auto 5px}
+.person i:after{content:"";position:absolute;left:17px;top:-20px;width:24px;height:24px;background:#15201e;border-radius:50%;border:1px solid var(--coat)}
+.pulses,.trace{display:flex;align-items:center;height:86px;gap:3px}
+.pulses{gap:6%;justify-content:center}
+.pulses i{height:35px;background:repeating-linear-gradient(90deg,#91bfaa 0 2px,transparent 2px 5px);clip-path:polygon(0 50%,6% 0,100% 50%,6% 100%)}
+.trace i{flex:1;background:#87ceae}
+.waybills{margin-bottom:14px}
+.waybills button{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;color:#e6d2a4}
+.waybills b{text-align:right}
+.sites6 button{padding:7px 12px}
+.loupe{position:relative;overflow:hidden;cursor:crosshair;max-width:570px;margin:12px auto;touch-action:pan-y}
+.loupe img{display:block;width:100%}
+#zoom{position:absolute;width:clamp(105px,16vw,186px);aspect-ratio:1;border-radius:50%;background:url(soup.jpg) no-repeat;border:3px solid #f6dfa4;transform:translate(-50%,-50%);pointer-events:none;opacity:0;box-shadow:0 5px 22px #000}
+@media(max-width:720px){
+ #set[data-image=press]{background-position:68% center}
+ #set[data-image=dock]{background-position:72% center}
+ #stage .epilogue{background:#061216c9}
+ .post .lake{float:none;width:100%;max-width:240px;margin:0 0 14px}
+ .panel .web button,.panel .chips button{font-size:13px;padding:6px}
+ .panel nav{gap:6px}
+ .panel button,.grid6 button{padding:7px}
+ .cctv .person{margin:6px 0;font-size:11px}
+ .cctv .row{gap:2px}
+ .person i{width:42px}
+ .person i:after{left:9px}
+ .floor button{font-size:15px}
+ .cctv{padding:9px}
+ .probes,.sites6{gap:6px}
+ .probes button{font-size:13px}
+ .probes b{display:block}
+ .compare{gap:6px;font-size:12px}
+}
+@media(max-height:570px){#stage .cover h1{font-size:40px;margin:4px 0}}
+
+
+.faxList button{display:grid;grid-template-columns:1fr 1.5fr .55fr 1fr .75fr;align-items:center;gap:4px;font-variant-numeric:tabular-nums}
+.faxPaper button{color:#513524;background:#7d46100f;border-bottom:1px dashed #793f24;display:inline-block;margin:4px}
+.faxPaper button:hover{background:#fbefca}
+@media(max-width:480px){
+ .panel .top>div{flex:1}
+ .panel .top h2{font-size:19px}
+ .faxList button{font-size:13px;letter-spacing:0}
+ #stage .cover h1{font-size:clamp(42px,12vw,54px)}
+}
+
+.loupe{aspect-ratio:3/2}
+#findings{min-height:5.4em}

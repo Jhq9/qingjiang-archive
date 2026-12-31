@@ -1,0 +1,74 @@
+#stage header{letter-spacing:.1em}
+#stage .cover h1{font-size:clamp(64px,9.5vw,166px);letter-spacing:.09em}
+#stage .cover p{color:#eee1cc}
+#stage .cover a{padding:6px}
+#stage .cover .previous{display:flex;flex-wrap:wrap;gap:10px}
+.desk .lead{max-width:34em}
+.desk{background:linear-gradient(transparent,#041012ed 42%)}
+.pin.seen:before{background:#88bbae;border-color:#c8e4d7}
+.panel{width:min(870px,96vw)}
+.panel .top{margin-bottom:12px}
+.panel .top h2{font-size:clamp(23px,2.3vw,32px)}
+#layer{padding:9vh 2vw 2vh}
+#clue{font-size:15px}
+.boardline{padding:8px 14px;background:#03121995;border-left:2px solid var(--gold);margin:8px 0}
+.posts{background:#f6f4e9;color:#182531;box-shadow:0 0 0 2px #939ca1;margin:10px 0;font:16px/1.7 'SimSun',serif}
+.posts h3{font:15px/1.8 'SimSun',serif;color:#f3f2e4;background:linear-gradient(110deg,#203b67,#62849a);padding:4px 12px;margin:0}
+.posts article{border-bottom:1px dotted #879aa6;padding:12px}
+.posts article:nth-child(odd){background:#e3ebf1}
+.posts b{color:#244778}
+.posts small{display:inline-block;color:#4b6476;letter-spacing:0;font:13px monospace}
+.posts button,.posts input{font:15px SimSun,serif;color:#162d48;background:#f2f2ef;border:2px outset #a4a9ad;min-width:0;padding:7px;letter-spacing:0}
+.posts input{background:white;flex:1;border-style:inset}
+.posts form{display:flex;gap:5px;padding:10px}
+.posts button:hover{background:#d7e1e9;color:#234b95}
+.posts .hit{background:#ffedbf}
+.photo{position:relative;margin:auto;max-width:610px;transform:rotate(-.5deg);border:8px solid #dacfb4;box-shadow:0 3px 8px #030809}
+.photo img{width:100%;display:block}
+.photo .pin{font-size:13px}
+.photo .pin span{background:#031216e3}
+.sites{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(240px,1fr);gap:16px;margin:10px 0}
+.atlas{position:relative;aspect-ratio:1.35;background:#182e33;border:2px solid #537879;overflow:hidden}
+.atlas svg{width:100%;height:100%}
+.atlas text{fill:#a6c7c3;font:16px SimSun,serif}
+.atlas .point{position:absolute;transform:translate(-50%,-50%);padding:8px 14px;background:#192928;border:1px solid #a8b294;color:#efd8aa;font:18px monospace;white-space:nowrap;box-shadow:0 2px 8px #1121}
+.atlas .point.picked{background:#e6c48b;color:#192729;outline:2px solid #9f653d;outline-offset:4px}
+.atlas .point.excluded{text-decoration:line-through;color:#b89a80}
+.trace{border-bottom:1px dashed #76897a;font-size:14px;padding:6px 0}
+#layer .compact{font-size:14px;line-height:1.6}
+#layer .paper button{color:#4f3528;border-color:#826a54}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0}
+.chips button,.match button,.records button{font-size:14px;padding:7px 10px;letter-spacing:.03em}
+#layer .chosen{background:#d4aa5d20;color:#fad195;border-color:#dfc187}
+.match{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.match button{min-height:50px}
+.terminal{font:15px/1.7 Consolas,monospace;background:#081517;border:1px solid #37504b;color:#a1d0ad;padding:12px;margin-bottom:12px}
+.terminal time{color:#c8dfaa;font-size:18px}
+.terminal span{display:block}
+.knock{display:flex;gap:14px;justify-content:center;margin:18px auto}
+.knock i{border:2px solid #b69462;width:22px;height:22px;border-radius:50%}
+.knock i.lit{background:#efbf72;box-shadow:0 0 22px #eca452}
+.records{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.records button{display:block}
+.records small{display:block;font-size:12px;letter-spacing:.03em}
+.closing{max-width:570px}
+.closing h2{margin-bottom:3vh}
+.closing .lead{font-size:22px}
+@media(max-width:720px){
+.sites{grid-template-columns:1fr;gap:8px}
+.atlas{max-height:33vh;width:100%;aspect-ratio:1.5}
+.atlas .point{font-size:15px;padding:6px 10px}
+.posts{font:15px/1.56 'Microsoft YaHei',sans-serif}
+.posts article{padding:9px}
+.photo .pin{font-size:11px}
+.records button{font-size:13px}
+#stage .cover{padding:8vh 6vw 4vh}
+#stage .cover p{margin-bottom:1.8vh}
+.closing h2{font-size:25px}
+.desk{max-height:92dvh}
+.panel button{font-size:14px}
+#layer .paper{font-size:15px}
+#stage footer nav{justify-content:space-around}
+#set[data-image=yard]{background-position:73% center}
+}
+@media(max-height:540px){.panel{max-height:80dvh}.desk{max-height:89dvh}.cover{align-items:start;padding-top:12vh}}

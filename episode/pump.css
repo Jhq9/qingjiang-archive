@@ -1,0 +1,34 @@
+
+.tear,.roadmap,.recorder{display:block;position:relative;width:100%;max-width:620px;margin:15px auto;background-color:#112024;background-image:linear-gradient(#8ed5d40e 1px,transparent 1px),linear-gradient(90deg,#8ed5d40e 1px,transparent 1px);background-size:18px 18px;box-shadow:inset 0 0 30px #03080888;border:1px solid #77938f55}
+.tear{font:24px KaiTi,serif}
+.scale{display:flex;align-items:center;gap:15px;margin:16px 0}
+.scale input{flex:1;min-width:60px;accent-color:#e1b974;cursor:ew-resize;height:26px}
+.roadmap svg{display:block;width:100%;font:bold 24px monospace;fill:#f4d183}
+.roadmap button{position:absolute;transform:translate(-50%,-50%);background:#162e32;color:#d7dfd4;border:1px solid #607977;padding:6px 12px;white-space:nowrap}
+.roadmap .lit,.roadmap button:hover,.panel button.chosen{background:#e4c588;color:#17282a;border-color:#f1d9b0}
+.recorder{padding:24px;color:#aedabb;font:17px/1.8 monospace}
+#transcript{min-height:5.5em}
+#vu div{height:14px;background:#223839;margin-bottom:6px}
+#vu i{display:block;height:100%;background:repeating-linear-gradient(to right,transparent 0 7px,#14201b 7px 9px),linear-gradient(90deg,#78c496,#edc464,#bf7155);background-size:auto,560px}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.panel blockquote{margin:12px 0 20px;border-left:2px solid #ca976b;padding-left:14px}
+.news{color:#191d1e;background:#dfd7c1;font:18px/2 SimSun,serif;padding:20px;margin:16px auto;box-shadow:0 4px 20px #071211;max-width:620px}
+.news strong{font:bold 28px KaiTi,serif}
+.news h3,.news p{margin:5px 0;color:#1c2224}
+.news .print,.news .cut{padding:2px 5px;font:inherit;color:#652716;border-bottom:1px dashed #982c19;background:#e9c191}
+.news .cut{color:#121817;background:#121817}
+.news button:hover{outline:2px solid #be7427}
+#stage .cover .closing{max-width:690px;margin:auto 0}
+@media(max-width:650px){
+ .roadmap button{padding:4px 6px;font-size:12px}
+ .choices .tile,.panel .row button{padding:8px}
+ .news{padding:13px;font-size:16px}
+ .recorder{padding:14px}
+ #set[data-image=pump]{background-position:68% center}
+ .panel .row{gap:6px}
+}
+
+
+.pager{background:#101818;padding:14px;border-radius:10px;display:grid;gap:5px;margin:18px auto;max-width:540px}
+.pager .tile{color:#132319;background:#a5b183;font:17px/1.65 monospace;padding:12px;box-shadow:inset 0 2px 8px #21362380}
+.pager .tile:hover,.pager .tile:focus-visible{background:#d2dd9b}
