@@ -154,7 +154,7 @@ function cover(){
   show('cover','hall','<div class="cover"><div><div class="tag">卷宗 02　 /　 第三集</div><h1>门外是妈妈</h1>'+
     '<p>2003 年 7 月，清江。<br>昨晚十一点，妈妈来敲门。<br>今晚，她又忘了一次带钥匙。</p><nav>'+
     button(game.done?'重看片尾':game.started?'继续调查':'戴上耳机，按下播放键',game.done?'end':game.started?'resume':'start','primary')+
-    (game.started?button('重新开始','restart'):'')+'</nav><a class="mini" href="./index.html">第一集</a>　<a href="./night.html" class="mini">第二集</a>　<a href="./reply.html" class="mini">第四集</a>　<a class="mini" href="pump.html">第五集</a>　<a class="mini" href="missing.html">第六集 →</a><small>含声音线索，提供文字及波形　·　本机独立存档</small></div></div>');
+    (game.started?button('重新开始','restart'):'')+'</nav><a class="mini" href="./index.html">第一集</a>　<a href="./night.html" class="mini">第二集</a>　<a href="./reply.html" class="mini">第四集</a>　<a class="mini" href="pump.html">第五集</a>　<a class="mini" href="missing.html">第六集</a>　<a class="mini" href="sign.html">第七集 →</a><small>含声音线索，提供文字及波形　·　本机独立存档</small></div></div>');
 }
 function start(){
   game={started:true,room:'hall',prior:prev.done?(prev.handover||prev).plan:null};

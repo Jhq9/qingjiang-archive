@@ -1,7 +1,7 @@
 'use strict';
 const story=document.querySelector('#story'),notice=document.querySelector('#notice');
 const key='qj.finale.v1';
-const urls=['index','night','door','reply','pump','missing'];
+const urls=['index','night','door','reply','pump','missing','sign'];
 function read(k){try{return JSON.parse(localStorage.getItem(k))||{}}catch{return {}}}
 function collect(){
   // Read only filed decisions. Old saves predate the handover field.
@@ -41,11 +41,11 @@ function brief(){
   show('office','<section><small>2005 年 11 月 28 日　 /　 清江　06:40</small><h1>请把这一页翻过来</h1>'+
     '<blockquote>“你去问他们。哪个名字是假的？”</blockquote><p>高振海拧好钢笔帽。隔着玻璃，出纳科的人举起一张付款单。西仓拆迁补偿，1280 万元，上午九点划给宏达贸易。</p>'+
     '<p>桌上摊着六年的交接簿。三组外勤各能赶在拨款前取回一份缺失的材料。已经移交的原件、能回电话的证人，都能省下一趟。阅读和质证不限时。</p>'+
-    '<p>已找到 '+collect().filter(Boolean).length+' / 6 份结案卷。缺卷也能开案。终章开始后，此次采用的笔录固定不变。</p><nav>'+
-    btn('open','翻开交接簿',true)+'<a class="link" href="missing.html">返回第六集</a></nav></section>');
+    '<p>已找到 '+collect().filter(Boolean).length+' / 7 份结案卷。缺卷也能开案。终章开始后，此次采用的笔录固定不变。</p><nav>'+
+    btn('open','翻开交接簿',true)+'<a class="link" href="sign.html">返回第七集</a></nav></section>');
 }
 function files(){
-  const [a,b,c,d,e,f]=run.files.map(x=>x||{});
+  const [a,b,c,d,e,f,g={}]=run.files.map(x=>x||{});
   const witness=['both','protect'].includes(b.plan),machine=['both','seal'].includes(b.plan);
   const named=['authors','full'].includes(d.result);
   const canAsk=!!(f.hidden&&(c.private||d.protect));
@@ -56,7 +56,8 @@ function files(){
     ({move:'老李认出搬运车，车队能按车牌找人。',admit:'赵大勇承认放音，已留独立口供。',scrap:'纸条指向主机里的备份盘，外勤留了盘号。'})[c.detail]||'外勤只留下了地点。',
     d.result==='full'?'回帖人笔录和六笔银行回单都在。':named?'两处发帖位置已经分开，银行回单尚未移交。':'只收到救援记录，发帖人未写入报告。',
     (e.press?'清运工认得许明，愿意带路。':'清运单留在内部。')+(e.trail?'已追到南线。':'未查到箱子去向。')+(e.swap?'有签名页叠印件。':''),
-    (f.early?'纸袋在搜救前就已独立转存。':f.warn?'吴桂兰如约带来牛皮纸袋。':'吴桂兰没有赴约。')+(f.hidden?'小满的原帖已撤。':'林家拔了电话线。')+(f.writer?'周磊签了补录。':'代笔人待查。')
+    (f.early?'纸袋在搜救前就已独立转存。':f.warn?'吴桂兰如约带来牛皮纸袋。':'吴桂兰没有赴约。')+(f.hidden?'小满的原帖已撤。':'林家拔了电话线。')+(f.writer?'周磊签了补录。':'代笔人待查。'),
+    (g.copies?'车内副本与异地原件已分开核验。':g.page?'试餐原件已核对。':'')+(g.order?'46 号签批已附。':'批示待核。')+(g.car===2?'高振海驾驶肇事车，故意与否仍待核实。':g.car===1?'肇事车辆已识别。':'车祸另查。')
   ];
   // Availability is separate from the player's inference about each exhibit.
   const item=(id,ready,source,trip,body)=>({id,ready:!!ready,source,trip,body});
@@ -64,7 +65,7 @@ function files(){
     {
       title:'水塔上的人',img:'tower',who:'高振海',quote:'“那年我连检修梯都没上去过。你们有带子吗？”',
       items:[
-        item('tape',e.trail&&(e.press||b.receipt||d.trail||a.lead17),'南线寄存处 · C-17','沿清运目录找回 C-17 原带',
+        item('tape',g.index||e.trail&&(e.press||b.receipt||d.trail||a.lead17),'南线寄存处 · C-17','沿清运目录找回 C-17 原带',
           '保卫科存根、事故卷借条、寄存封签编号相同。连续录像中，宋明远先上梯，高振海随后。22:28 高举起扳手击中宋的后脑。两人移出画面，栏杆外是盲区。'),
         item('injury',a.answer==='direct'||(a.answer==='gentle'&&witness),'门岗与初检复核','请法医与门岗复核同一时段',
           (a.answer==='gentle'?'保安翻开了原簿。':'法医把初检单的复写联放在灯下。')+'门岗登记高振海 22:16 进厂。初检推定死亡在 22:15 至 22:35，枕部有钝挫伤。23:02 才播出预录电话。')
@@ -75,17 +76,17 @@ function files(){
       reply:'高振海把笔帽拧裂了。“我说过我没推他。你倒是把后面那一段放出来。”你在盲区旁画了一个圈。',
       result:'高振海挥击宋明远的影像移交复查。坠落经过与死亡因果仍待核实。'
     },{
-      title:'第二页',img:'soup',who:'吴桂兰',quote:f.early?'“东西我早就交出去了。袋口缝了两针，线是蓝的。”':f.warn?'“我带了两张纸。你先摸摸第一张，右下角还是硬的。”':'档案室的电话响了十声。代班员说，试餐卷还有一份异地留底。',
+      title:'第二页',img:'soup',who:'吴桂兰',quote:g.page?'档案员递上异地留底。左侧那排旧孔，正好穿过两张纸。':f.early?'“东西我早就交出去了。袋口缝了两针，线是蓝的。”':f.warn?'“我带了两张纸。你先摸摸第一张，右下角还是硬的。”':'档案室的电话响了十声。代班员说，试餐卷还有一份异地留底。',
       items:[
-        item('page',f.warn||e.swap&&(f.pageFiled??f.photo),'夜班食堂 · 留底联','向食堂和档案馆调取两份纸本',
+        item('page',g.page||f.warn||e.swap&&(f.pageFiled??f.photo),'夜班食堂 · 留底联','向食堂和档案馆调取两份纸本',
           '试餐意见登记，1999 年 8 月 12 日。宋明远名字旁写着“淡一点”。处置决议附件的折痕、划掉的名字和墨点逐一重合。'),
-        item('order',(e.swap&&f.warn)||f.early,'吴桂兰 · 收发簿原件','按拆迁卷号追查换页批示',
-          '收发簿第 46 号附高振海签批原件。“撤试餐标题，将第二页作西仓处置同意名单。”复核签字与厂办用印登记一致。')
+        item('order',g.order,'吴桂兰 · 收发簿原件','按拆迁卷号追查换页批示',
+          '收发簿第 46 号附高振海签批原件，日期 2005 年 3 月 9 日。“撤试餐标题，将第二页作西仓处置同意名单。”复核签字与厂办用印登记一致。')
       ],
       question:'拨款申请写着“职工一致同意”。你准备提出哪一条异议？',
       choices:['吴桂兰伪造了全厂签名','工人签过名，处置决议有效','签名被改作其他用途，应暂停拨款'],
       correct:2,hint:'比一比两张纸的标题。笔迹是真的，签名时同意的是什么？',
-      reply:f.warn?'“我换的封面。”吴桂兰把手摊开。“那个月没发工资。他说就差一页手续了。”':'代班员在收发簿上找到吴桂兰的工号。她当时为什么照办，还得听她本人说。',
+      reply:g.told?'“我换的封面。”吴桂兰把手摊开。“那个月没发工资。他说就差一页手续了。”':g.clerk?'装订室的领用回单上是吴桂兰的工号。关于她当时为什么照办，卷内没有本人陈述。':'签批人已经查实。谁亲手按下装订机，这份签批上没有写。',
       result:'西仓签名页挪用与高振海的批示一并移交。1280 万元在出账前暂停拨付。'
     },{
       title:'二号机的第二个生日',img:'lathe',who:'陈志强',quote:'“我只管付钱。库房说是新机器，难道还要我去车床底下看？”',
@@ -120,14 +121,14 @@ function files(){
 const ready=item=>item.ready||run.calls.includes(item.id);
 function revisions(){
   const latest=collect();
-  const changed=run.files.flatMap((v,i)=>JSON.stringify(v)===JSON.stringify(latest[i])?[]:['一二三四五六'[i]]);
+  const changed=latest.flatMap((v,i)=>JSON.stringify(v)===JSON.stringify(run.files[i]??null)?[]:['一二三四五六七'[i]]);
   return changed.length?'<div class="paper">第'+changed.join('、')+'集的结案卷有变动。本次仍按原笔录复核。要采用新材料，请重新调卷。<nav>'+btn('update','采用最新结案卷')+'</nav></div>':'';
 }
 function desk(){
   const {cases,leads}=files();
   show('office','<small>清江刑侦科　 /　 交接簿　　可派外勤 '+remaining()+' 组</small><h1>九点以前</h1>'+revisions()+
     '<section><details '+(!run.calls.length&&!run.findings.length?'open':'')+'><summary>六年里的决定　 /　 查看各集移交记录</summary>'+
-    leads.map((t,i)=>'<div class="row"><a href="'+urls[i]+'.html">第'+'一二三四五六'[i]+'集 ↗</a>'+(run.files[i]?t:'没有结案卷，可在本次复核中补查。')+'</div>').join('')+'</details></section>'+
+    leads.map((t,i)=>'<div class="row"><a href="'+urls[i]+'.html">第'+'一二三四五六七'[i]+'集 ↗</a>'+(run.files[i]?t:'没有结案卷，可在本次复核中补查。')+'</div>').join('')+'</details></section>'+
     '<div class="grid">'+cases.map((c,i)=>{
       const need=c.items.filter(x=>!ready(x)).length;
       return '<button data-op="case-'+i+'" style="--photo:url('+c.img+'.jpg)"><small>0'+(i+1)+'　'+(run.findings.includes(i)?'拟移交':need?'缺 '+need+' 份材料':'可以质证')+'</small><h2>'+c.title+'</h2><span>'+c.items.map(x=>(ready(x)?'✓ ':'○ ')+x.source).join('　')+'</span></button>';
@@ -145,6 +146,19 @@ const pending=[
   '水塔案仍在复核，不能认定致伤者。','未能及时提交换页证据。1280 万元按原申请拨出，后续需追查流向。',
   '180 万元采购事项留待补查，本次未启动追缴。','两起发帖事件沿用各自原卷，未完成跨案复核。'
 ];
+function canQuestion(){
+  const g=run.files[6];
+  return g?.car===2&&g.order&&g.copies&&run.findings.includes(1);
+}
+function questionChen(){
+  if(!canQuestion())return draft();
+  show('sedan','<section><small>补充询问　 /　 3 月 17 日的副驾驶</small><h1>“他只是顺路捎我。”</h1>'+
+    '<blockquote>陈志强　“那天上车前，我连换页这件事都没听过。你们要找的是开车的人。”</blockquote>'+
+    '<div class="paper"><b>3 月 9 日　 /　 46 号批示送达联</b><p>西仓处置附件置换。送达人吴桂兰，签收人陈志强。原件上留有他的签名。</p>'+
+    '<b>3 月 17 日　 /　 饭店入口录像</b><p>23:08 陈志强从右前门下车。一分钟后，高振海提着袋子从驾驶位出来。车里找到的只是副本。</p></div>'+
+    '<p>你把哪句话写进补充笔录？</p><nav>'+btn('questionCar','同车足以证明两人事先商量过撞车')+
+    btn('questionReceipt','他在碰撞前八天就已签收换页批示')+btn('questionPaper','他坐在副驾，证明是他拿走了原件')+btn('draft','先不追加意见')+'</nav></section>');
+}
 function confront(){
   show('accounts','<section><small>08:51　 /　 第二次询问</small><h1>宏达是谁的？</h1>'+
     '<blockquote>高振海　“你们看过工商登记吗？上面有我的名字吗？”</blockquote>'+
@@ -158,6 +172,7 @@ function draft(){
   const {cases,consent,canAsk}=files();
   show('press','<section><small>08:48　 /　 传真室</small><h1>最后一遍校样</h1><p>许明把笔递给你。“标题还空着。要不要让他们自己说？”</p>'+
     cases.map((c,i)=>'<div class="row"><small>'+c.title+'</small><br>'+(run.findings.includes(i)?c.result:'待查　·　'+(i===1?'若现在签字，拆迁款将照常拨出。':'本次不追加结论。'))+'</div>').join('')+
+    (canQuestion()?(run.questioned?'<blockquote>陈志强盯着签收日期。“那天厂里让我给工人算补偿。我拿到的名单，第一页已经换过了。”</blockquote><p>补录签收时间。是否参与策划碰撞，另查。</p>':btn('question','调出 46 号送达联，回访副驾陈志强')):'')+
     (run.joined?'<blockquote>高振海第一次没有接话。他把两张纸叠齐，把自己的签名压在了最下面。</blockquote><p>宏达代持协议与转款指令随经济案移交。</p>':
     run.findings.includes(1)&&run.findings.includes(2)?btn('confront','出示两卷里的宏达凭证，追问高振海',true):'')+
     (canAsk&&run.findings.includes(3)&&!consent?btn('ask','致电小满，请她过目匿名稿'):'')+
@@ -179,7 +194,7 @@ function studio(){
 function ending(){
   const {cases,consent}=files();
   const [tower,page,money,posts]=cases.map((_,i)=>run.findings.includes(i));
-  const [a,b,c,d,e,f]=run.files.map(x=>x||{});
+  const [a,b,c,d,e,f,g={}]=run.files.map(x=>x||{});
   const complete=run.joined&&tower&&posts;
   const title=complete?(run.public?'请把这一页翻过来':'只录给你听'): run.joined?'藏在登记人背后的人':tower&&page&&money&&posts?(run.public?'他们自己的声音':'封存的四份原件'):
     tower&&page?'水塔下的第二页':page&&money?'两张不同的回单':page?'九点差一分':tower?'栏杆之外':money?'旧机器的新发票':posts?'请别替我报平安':'明天再来';
@@ -195,6 +210,8 @@ function ending(){
     (d.result?'<p>'+(d.result==='full'?'六张银行回单保留了第一次移交时的骑缝章。':d.result==='authors'?'当年分开的两份发帖笔录各自归档。':'救援报告的第一行仍是“林家三人平安”。')+'</p>':'')+
     (run.files[4]?'<p>'+(e.press?'许明把清运工带来的旧照片寄回去。信封上没印报社的名字。':'当年的清运材料留在内部，报纸上没有刊出寄存地址。')+'</p>':'')+
     (run.files[5]?'<p>'+(run.public&&posts&&consent?'收音机里传出小满亲自改过的最后一句。“我是自己喊到人的。”':f.hidden?'小满的旧帖没有再次见报。':'那张附件仍挂在旧主页上。林家没有接这次回访电话。')+'</p>':'')+
+    (run.questioned&&canQuestion()?'<p>陈志强在 3 月 9 日的签收记录推翻了他在车上才第一次听说换页的说法。办案人把这张送达联夹在了车祸卷和处置卷之间。</p>':'')+
+    (run.files[6]?'<p>'+(g.told&&g.wrote?'吴桂兰自己写的第一页留在了卷首。':g.told?'吴桂兰的口述记录单独封存。':'当年签过字的工人拿到了试餐联的复印件。')+(g.copies?'两份保管记录一起归档。吴桂兰把那张写着“原件安全”的回电条，夹在了四十三个名字后面。':g.bag?'从车里追回的那一袋副本，也一并交到了物证室。':'')+(g.car===2?'路口车祸另立案卷，驾驶人已经查实，碰撞意图仍待调查。':g.car===1?'交警还在核对驾驶位。':'路口案仍在调查。')+'</p>':'')+
     '<nav>'+btn('desk','重审本次卷宗')+btn('restart','重新调卷')+'<a class="link" href="index.html">回到第一集</a></nav></section>');
 }
 story.onclick=event=>{
@@ -202,7 +219,7 @@ story.onclick=event=>{
   const [op,x,y]=el.dataset.op.split('-'),i=Number(x),j=Number(y);
   switch(op){
     case 'update':case 'restart':
-      if(!confirm('按最新六集结案卷重新开始终章？只替换终章记录。'))return;
+      if(!confirm('按最新七集结案卷重新开始终章？只替换终章记录。'))return;
       return openCase();
     case 'open':return openCase();
     case 'desk':run.done=false;save();return desk();
@@ -210,6 +227,7 @@ story.onclick=event=>{
     case 'defer':
       run.findings=run.findings.filter(v=>v!==i);
       if(i===1||i===2)run.joined=false;
+      if(i===1)run.questioned=false;
       if(i===3)run.approved=false;
       save();return desk();
     case 'fetch':{
@@ -224,6 +242,10 @@ story.onclick=event=>{
       if(!run.findings.includes(i))run.findings.push(i);
       save();return interview(i);
     }
+    case 'question':return questionChen();
+    case 'questionCar':return tell('副驾位置可以确定，同车前说过什么还没有证据。');
+    case 'questionPaper':return tell('两只纸袋已经核过。车内没有试餐原件。');
+    case 'questionReceipt':if(canQuestion()){run.questioned=true;save()}return draft();
     case 'confront':return confront();
     case 'wrong':return tell('资金去向能证明受益关系。水塔上发生的事需要独立证据。');
     case 'join':run.joined=true;save();return draft();

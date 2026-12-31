@@ -145,7 +145,7 @@ function cover(){
     '<p>林家三人获救的第五天。<br>母亲打来电话，问能不能再听一遍<br>那盒骗女儿开门的磁带。</p><nav>'+
     btn(s.done?'重看片尾':s.started?'继续调查':'接起电话',s.done?'end':s.started?'back':'start','primary')+
     (s.started?btn('重开本集','reset'):'')+'</nav><div class="previous">'+
-    ['index','night','door','reply','missing'].map((url,i)=>'<a class="mini" href="'+url+'.html">第'+'一二三四六'[i]+'集</a>').join('')+
+    ['index','night','door','reply','missing','sign'].map((url,i)=>'<a class="mini" href="'+url+'.html">第'+'一二三四六七'[i]+'集</a>').join('')+
     '</div><small>可独立游玩　·　'+(prior.some(g=>g.done)?'已找到前集卷宗':'可在刑侦科补调旧卷')+'</small></div></div>');
 }
 function start(){

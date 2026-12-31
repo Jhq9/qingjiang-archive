@@ -109,7 +109,7 @@ function cover() {
   scene('cover','bus','<div class="cover"><div><div class="tag">卷宗 01　 /　 第二集</div><h1>消失的四十分钟</h1>'+
     '<p>1999 年 8 月 16 日。电台收到一封湿透的信。<br>信纸里，夹着一张五角钱的车票。</p><nav>'+
     btn(run.done?'重看片尾':run.started?'继续调查':'拆开来信',run.done?'end':run.started?'resume':'start','primary')+
-    (run.started?btn('重新调查','reset'):'')+'</nav><a class="mini" href="./index.html">← 第一集　十分钟后</a>　<a class="mini" href="door.html">第三集 →</a>　<a class="mini" href="reply.html">第四集</a>　<a class="mini" href="pump.html">第五集</a>　<a class="mini" href="missing.html">第六集 →</a>'+
+    (run.started?btn('重新调查','reset'):'')+'</nav><a class="mini" href="./index.html">← 第一集　十分钟后</a>　<a class="mini" href="door.html">第三集 →</a>　<a class="mini" href="reply.html">第四集</a>　<a class="mini" href="pump.html">第五集</a>　<a class="mini" href="missing.html">第六集</a>　<a class="mini" href="sign.html">第七集 →</a>'+
     '<small>独立存档　 ·　 '+(before.done?'已接续上集笔录':'可单独游玩，含第一集剧情')+'</small></div></div>');
 }
 function drama(image,tag,line,actions,extra='') {

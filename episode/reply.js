@@ -185,7 +185,7 @@ function cover(){
     '<p>2003 年 7 月 17 日　凌晨零点二十六分。<br>同一条专线，八分钟内发出两条回帖。<br>一条说她平安。另一条，请你去捞一只猫。</p><nav>'+
     btn(s.done?'重看片尾':s.started?'继续调查':'打开新回复',s.done?'end':s.started?'resume':'start','primary')+
     (s.started?btn('重开本集','reset'):'')+'</nav><div class="previous">'+
-    ['index','night','door','pump','missing'].map((url,i)=>'<a class="mini" href="'+url+'.html">第'+'一二三五六'[i]+'集</a>').join('')+'</div>'+
+    ['index','night','door','pump','missing','sign'].map((url,i)=>'<a class="mini" href="'+url+'.html">第'+'一二三五六七'[i]+'集</a>').join('')+'</div>'+
     '<small>可单独游玩　 ·　 '+(prior.some(r=>r.done)?'检测到前集卷宗':'可从值班室补查旧案')+'</small></div></div>');
 }
 function start(){

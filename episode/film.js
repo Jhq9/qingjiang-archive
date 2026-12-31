@@ -29,7 +29,7 @@ function clue(t){$('clue').textContent=t;$('clue').scrollIntoView({block:'neares
 function setScene(n){scene=n;clearInterval(ringTimer);bg(n==='office'||n==='studio'?n:'tower');sound()}
 function cover(){
  hush();rain.pause();score.pause();layer.innerHTML='';layer.className='';setScene('cover');
- stage.innerHTML='<div class="cover"><div><div class="tag">卷宗 01　 /　1999 · 清江</div><h1>清江档案</h1><h2>第一集　十分钟后</h2><nav>'+btn(s.done?'重看片尾':s.started?'继续调查':'开始调查',s.done?'ending':s.started?'resume':'start','primary')+(s.started?btn('从头开始','reset'):'')+'</nav><nav style="margin-top:12px">'+btn('第二集　消失的四十分钟 →','night','tile')+btn('第三集　门外是妈妈 →','door','tile')+btn('第四集　第34楼 →','reply','tile')+btn('第五集　水泵房 →','pump','tile')+btn('第六集　他在云南的第三天 →','missing','tile')+btn('终章　请把这一页翻过来 →','finale','tile')+'</nav><small>建议佩戴耳机　 ·　 本机自动存档</small></div></div>'
+ stage.innerHTML='<div class="cover"><div><div class="tag">卷宗 01　 /　1999 · 清江</div><h1>清江档案</h1><h2>第一集　十分钟后</h2><nav>'+btn(s.done?'重看片尾':s.started?'继续调查':'开始调查',s.done?'ending':s.started?'resume':'start','primary')+(s.started?btn('从头开始','reset'):'')+'</nav><nav style="margin-top:12px">'+btn('第二集　消失的四十分钟 →','night','tile')+btn('第三集　门外是妈妈 →','door','tile')+btn('第四集　第34楼 →','reply','tile')+btn('第五集　水泵房 →','pump','tile')+btn('第六集　他在云南的第三天 →','missing','tile')+btn('第七集　签字的人 →','sign','tile')+btn('终章　请把这一页翻过来 →','finale','tile')+'</nav><small>建议佩戴耳机　 ·　 本机自动存档</small></div></div>'
 }
 const transcript=[
  [0,'沈默','这里是清江人民广播电台。《夜色清江》，我是沈默。喂？您好，请讲。'],
@@ -222,6 +222,7 @@ function act(a){
  case 'mute':muted=!muted;try{localStorage.setItem('qj.mute',muted?'yes':'no')}catch{}sound();break;
  case 'home':cover();break;
  case 'finale':location.href='finale.html';break;
+ case 'sign':location.href='sign.html';break;
  case 'missing':location.href='missing.html';break;
  case 'pump':location.href='pump.html';break;
  case 'reply':location.href='reply.html';break;

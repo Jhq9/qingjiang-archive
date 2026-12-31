@@ -73,15 +73,27 @@ async function play(browser,full){
  await use('unlock cell:'+(a*3+b-3)+' rescued press');
  if(full)await use('photo detail:0 detail:1 detail:2 develop people @who:xu @ask:0 @who:wu @ask:1 @who:lin @ask:1 @exit report note:0:2 note:1:1 sign');
  else await use('report note:0:1 note:1:2 sign');
+ await next('next7','sign','q');
+ if(full){
+   await use('start last call crossing shard back witness back notes back clock railIn cue:0 cue:3');
+   const raw=await p.innerText('[data-q="cue:0"]');
+   await use('adjust='+(53-Number(raw.slice(3,5)))+' sync back travel sedan car zone:0 zone:1 zone:2 check turn:3 test road segment:0:1 segment:1:0 join entrance name:gao boot back travel records fetch release light angle=-53 capture angle=56 capture reverse bind head:1 leaf:2 bindCheck ledger book:1 lookup:stamp issuer:gao visit interview present:page write ward');
+   await use('travel records files chain stub:2 stub:0 stub:4 confirmChain back report finding:1 proof:page report:1 finding:2 proof:order proof:told report:2 finding:2 proof:match proof:driver proof:time proof:route compareBags bags:copy report:2 sign');
+ }else{
+   await use('free call records files doc:soup back files doc:picture back desk #soup #picture @connect @exit fetch release back bind head:1 leaf:2 bindCheck back ledger book:1 lookup:clerk back report finding:1 proof:page report:1 finding:1 proof:clerk report:2 finding:0 sign');
+ }
  await next('finale','finale','op');
  await use('open');
- assert.equal(await p.locator('.row').count(),6);
+ assert.equal(await p.locator('.row').count(),7);
  assert.doesNotMatch(await p.innerText('main'),/没有结案卷/);
- if(full)await use('case-0 answer-0-0 desk case-1 answer-1-2 desk case-2 answer-2-1 desk case-3 answer-3-1 draft confront join ask approve radio record');
- else await use('case-1 fetch-1-0 fetch-1-1 answer-1-2 draft seal');
+ if(full)await use('case-0 answer-0-0 desk case-1 answer-1-2 desk case-2 answer-2-1 desk case-3 answer-3-1 draft question questionCar questionPaper questionReceipt confront join ask approve radio record');
+ else await use('case-1 fetch-1-1 answer-1-2 draft seal');
  await p.reload();
  const end=await p.innerText('main');console.log('通关',await p.innerText('h1'));
  assert.equal(end.includes('收音机里传出小满'),full);
+ assert.equal(end.includes('原件安全'),full);
+ assert.equal(end.includes('送达联夹在'),full);
+ assert.match(end,full?/驾驶人已经查实/:/路口案仍在调查/);
  assert.equal(end.includes('已付的 180 万元启动追缴'),full);
  assert.match(end,/1280 万元在出账前暂停拨付/);
  assert.match(end,full?/实际受益人身份/:/九点差一分/);

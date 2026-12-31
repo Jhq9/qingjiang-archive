@@ -4,7 +4,7 @@ const root=process.argv[2]||require('node:url').pathToFileURL(require('node:path
 const good=[
  {answer:'direct',lead17:true,backup:true},{plan:'both',receipt:true},{detail:'move',private:true},
  {result:'full'},{closedTrail:true,closedSwap:true,closedBasis:'pager',public:true},
- {closed:{warn:true,writer:true,hidden:true,photo:true,early:true}}
+ {closed:{warn:true,writer:true,hidden:true,photo:true,early:true}},{closed:{page:true,order:true,car:1,clerk:true}}
 ];
 async function test(browser,mobile){
  const p=await browser.newPage({viewport:mobile?{width:360,height:760}:{width:1366,height:768}});
@@ -38,7 +38,7 @@ async function test(browser,mobile){
    assert.match(await body(),/实际受益人身份/);
    assert.match(await body(),/我是自己喊到人的/);
    await click('desk draft seal');assert.match(await body(),/内部移交/);
-   await seed([{answer:'gentle'},{plan:'seal'},{detail:'scrap'},{result:'rescue'},{public:false},{closed:{}}]);
+   await seed([{answer:'gentle'},{plan:'seal'},{detail:'scrap'},{result:'rescue'},{public:false},{closed:{}},{closed:{page:true,clerk:true,car:0}}]);
    await p.reload();assert.match(await body(),/实际受益人身份/);assert.match(await body(),/结案卷有变动/);
    await click('desk case-1 defer-1 draft seal');assert.doesNotMatch(await body(),/实际受益人身份/);assert.match(await body(),/按原申请拨出/);
    await click('restart case-0');assert.equal(await p.locator('[data-op^="fetch-"]').count(),2);

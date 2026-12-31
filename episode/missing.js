@@ -161,7 +161,7 @@ function cover(){
     '<p>2004 年 10 月 14 日　22:05<br>许明失踪了七十二小时。<br>四十九分钟前，他又更新了旅行日记。</p><nav>'+
     btn(s.done?'重看片尾':s.started?'继续调查':'接听来电',s.done?'end':s.started?'back':'start','primary')+
     (s.started?btn('重开本集','reset'):btn('独立调查 · 少提示','independent'))+'</nav><div class="previous">'+
-    ['index','night','door','reply','pump'].map((u,i)=>'<a class="mini" href="'+u+'.html">第'+'一二三四五'[i]+'集</a>').join('')+
+    ['index','night','door','reply','pump','sign'].map((u,i)=>'<a class="mini" href="'+u+'.html">第'+'一二三四五七'[i]+'集</a>').join('')+
     '</div><small>独立存档　·　'+(prior.some(v=>v.done)?'检测到前集卷宗':'可在刑侦科补调前情')+'</small></div></div>');
 }
 function start(independent=false){
@@ -463,7 +463,7 @@ function ending(){
     (c.writer?'周磊承认收钱代发。给他钱的人还没找到。':'许明在病房里醒了。谁替他写下三篇日记，笔录上暂时空着。')+'</p><p>'+
     (c.hidden?(c.copy?'公开的原帖已撤，副本单独封存。':'编辑撤下了原帖，没有另存隐私附件。')+(c.thanks?'小满托人送来一张团子的照片。':'小满家的电话终于安静了。'):'清早，小满的母亲拔了电话线。原帖还挂在网上。')+'</p>'+
     (c.photo?'<p>照片里，汤还冒着气。那一叠纸在吴桂兰手里。'+(c.pageFiled===false?'你只写了“用途待查”，没有把收纸动作作为本次结论。':'你把收纸的那一格编进了笔录。')+(c.fax?'许明低声说，“是我把那一页传回去的。”':'')+'</p>':'')+
-    '<div class="tag">次日清晨　 /　 '+(c.warn?'吴桂兰的留言':'档案室来电')+'</div><p>'+(c.early?'“那个纸袋已经交出去了。有人来问，我说我手里什么也没了。这回我没撒谎。”':c.warn?lines[151]:'“有人拿着一张传真来找吴桂兰。她今天还没到。”')+'</p><nav>'+btn('进入终章 · 请把这一页翻过来','finale','primary')+btn('重返现场','back')+btn('回到片名','home')+'</nav></div></div>');
+    '<div class="tag">次日清晨　 /　 '+(c.warn?'吴桂兰的留言':'档案室来电')+'</div><p>'+(c.early?'“那个纸袋已经交出去了。有人来问，我说我手里什么也没了。这回我没撒谎。”':c.warn?lines[151]:'“有人拿着一张传真来找吴桂兰。她今天还没到。”')+'</p><nav>'+btn('继续第七集 · 签字的人 →','next7','primary')+btn('直接进入终章','finale')+btn('重返现场','back')+btn('回到片名','home')+'</nav></div></div>');
   score.currentTime=0;score.play().catch(()=>{});if(c.warn&&!c.early)read(151);
 }
 
@@ -551,6 +551,7 @@ function act(id){
     case 'report':return report();
     case 'note':s.notes[+k]=+v;save();return report();
     case 'sign':return sign();
+    case 'next7':location.href='sign.html';return;
     case 'finale':location.href='finale.html';break;
     case 'end':return ending();
   }
