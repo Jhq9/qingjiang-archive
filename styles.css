@@ -1171,3 +1171,59 @@ html, body {
   .boot-box.wide { padding: 18px 14px; max-height: 94dvh; }
   .boot-logo span { display: block; margin: 6px 0 0; }
 }
+
+/* Keep all six launchers and window controls reachable on small screens. */
+@media (max-width: 990px), (max-height: 670px) {
+  .case-banner { padding: 0 8px; gap: 8px; justify-content: space-between; }
+  .case-banner span:first-child, .title-left {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    min-width: 0;
+  }
+  .case-banner > :not(:first-child), .title-btns { flex-shrink: 0; }
+  .desktop-icons {
+    inset: 32px 4px auto;
+    flex-direction: row;
+    justify-content: space-around;
+    gap: 0;
+  }
+  .desktop-icon { width: 16.66%; padding: 3px 0; }
+  .icon-glyph { font-size: 20px; margin-bottom: 2px; }
+  .icon-label { font-size: 11px; line-height: 13px; }
+  .xp-window {
+    top: 92px !important;
+    left: 4px !important;
+    width: calc(100% - 8px) !important;
+    height: calc(100% - 132px) !important;
+    min-width: 0;
+    min-height: 0;
+    max-width: none;
+    max-height: none;
+  }
+  .xp-titlebar { cursor: default; height: 36px; }
+  .win-btn { width: 30px; height: 28px; }
+  .xp-body, .files-viewer { min-height: 0; min-width: 0; }
+  .xp-select, .xp-input, .ie-url { min-width: 0; max-width: 100%; }
+  .ending-card, .lightbox-card { max-height: 94dvh; overflow: auto; }
+  .ending-actions, .deduction-footer { flex-wrap: wrap; }
+}
+@media (max-width: 720px) {
+  .case-banner > span:not(:first-child), #tray-clock { display: none; }
+  .taskbar-items { display: none; }
+  .taskbar { justify-content: space-between; }
+  .taskbar-tray { padding: 0 4px; gap: 2px; }
+  .start-btn { padding: 0 6px; }
+  .files-layout, .bbs-post { flex-direction: column; }
+  .files-sidebar { width: 100%; max-height: 32%; border-bottom: 1px solid #aaa; }
+  .bbs-author-col { width: 100%; }
+  .ie-toolbar { flex-wrap: wrap; }
+  .ie-toolbar select { width: 100%; }
+  .xp-body:not(.files-layout) { padding: 8px; }
+  .xp-body { overflow-wrap: anywhere; }
+  .search-bar-row button { flex-shrink: 0; }
+}
+@media (max-height: 450px) {
+  .desktop-icon .icon-glyph { display: none; }
+  .xp-window { top: 65px !important; height: calc(100% - 105px) !important; }
+}
