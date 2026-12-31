@@ -23,7 +23,7 @@ async function play(browser,full){
        continue;
      }
      const selector=step==='desk'&&attr!=='op'?'[data-case-launch]':step.startsWith('@')?'[data-cd="'+step.slice(1)+'"]':step.startsWith('#')?'[data-card="'+step.slice(1)+'"]':'[data-'+attr+'="'+step+'"]';
-     const control=p.locator(selector).last();
+     const control=p.locator(attr==='e'?selector+':visible':selector).last();
      if(full)await control.click();else await control.tap();
    }
  }
@@ -34,8 +34,10 @@ async function play(browser,full){
  if(root.startsWith('http')){
    await p.goto(new URL('../',root).href);
    const link=p.locator('a[href="episode/index.html"]');
-   if(full)await link.click();else await link.tap();
-   await p.waitForURL('**/episode/index.html');
+   if(await link.count()){
+     if(full)await link.click();else await link.tap();
+     await p.waitForURL('**/episode/index.html');
+   }else await p.goto(root);
  }else await p.goto(root);
  await use('start resume phone close phone guard close file bag flip close phone listener close tape seek=16 mark close studio duty close window sync delta=-40 verify close log video face counter match1 close trial lu ask showpair admit office');
  await use('board pick-guard pick-death check board pick-sync pick-trial check board pick-log pick-video check board cut-1 cut-2 cut-3 wife '+(full?'gentle':'direct')+' soup bland fileCase');
@@ -83,14 +85,23 @@ async function play(browser,full){
    await use('free call records files doc:soup back files doc:picture back desk #soup #picture @connect @exit fetch release back bind head:1 leaf:2 bindCheck back ledger book:1 lookup:clerk back report finding:1 proof:page report:1 finding:1 proof:clerk report:2 finding:0 sign');
  }
  await next('finale','finale','op');
- await use('open');
+ if(full){
+   await use('begin');attr='e';
+   await use('family film frame:1 pin:10 frame:2 pin:20 frame:3 pin:30 sight walk8=95 limit:1 secure cross show:face show:tool show:blind echo shift8=-7 ask8:1 echoCheck hub');
+   await use('timeline track:3 track:1 track:5 track:0 track:4 track:2 sync phone call:lu dial:lu cross show:lu');
+   attr='op';await use('desk');
+ }else await use('open');
  assert.equal(await p.locator('.row').count(),7);
  assert.doesNotMatch(await p.innerText('main'),/没有结案卷/);
- if(full)await use('case-0 answer-0-0 desk case-1 answer-1-2 desk case-2 answer-2-1 desk case-3 answer-3-1 draft question questionCar questionPaper questionReceipt confront join ask approve radio record');
+ if(full){
+   await use('case-0 answer-0-0 desk case-1 answer-1-2 desk case-2 answer-2-1 desk case-3 answer-3-1 draft question questionCar questionPaper questionReceipt confront join ask approve radio');
+   attr='e';await use('air:girl');attr='op';await use('record');
+ }
  else await use('case-1 fetch-1-1 answer-1-2 draft seal');
  await p.reload();
  const end=await p.innerText('main');console.log('通关',await p.innerText('h1'));
  assert.equal(end.includes('收音机里传出小满'),full);
+ if(full)assert.match(end,/一通原本要落空的预言/);
  assert.equal(end.includes('原件安全'),full);
  assert.equal(end.includes('送达联夹在'),full);
  assert.match(end,full?/驾驶人已经查实/:/路口案仍在调查/);

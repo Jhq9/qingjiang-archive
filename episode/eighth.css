@@ -1,0 +1,71 @@
+body[data-scene=gao]:before,body[data-scene=mic]:before{
+  background:linear-gradient(90deg,#031214f5 0%,#07181aca 32%,#06141916 72%),linear-gradient(0deg,#031112b0,transparent 42%),var(--scene) 64% center/cover;
+}
+body.full header{margin-bottom:3vh}
+.scene8{max-width:570px}
+.scene8 small,.titleRow small{letter-spacing:.14em}
+.cover8{padding-top:4vh}
+.cover8 h1{font-size:clamp(29px,4.2vw,57px);letter-spacing:.025em}
+.cover8 p{max-width:490px}
+.cover8 nav{margin-top:32px}
+.cover8 .link{border:0;font-size:14px}
+.titleRow,.frames,.slider8{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.titleRow h1{font-size:42px;margin:0}
+.stops,.work{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.stops button{
+  min-height:clamp(140px,22vh,235px);display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;
+  background:linear-gradient(0deg,#031316,#07151685 69%,#0b23253d),var(--bg) center/cover;transition:border-color .18s;
+}
+.stops button:first-child{background-size:cover,200%;background-position:center,left bottom}
+.stops small{margin-bottom:auto;font:16px Georgia;color:#f8d392}
+.stops span{font-size:14px;color:#dddccc}
+.stops h2{margin-bottom:0}
+.work{grid-template-columns:minmax(0,1.65fr) minmax(315px,1fr);gap:3vw}
+.work aside{border-left:1px solid var(--rule);padding-left:24px}
+.work p{margin:10px 0}
+.work .paper{margin:12px 0;line-height:1.65}
+.work blockquote{font-size:21px}
+.work input[type=range]{width:72%;accent-color:var(--gold);height:28px;vertical-align:middle;cursor:ew-resize}
+.plan8,.monitor8{display:block;width:100%;position:relative;border:1px solid var(--rule);background-color:#031213;margin:12px 0}
+.monitor8,.frames i{background-image:url(vhs.jpg);background-size:200% 200%;aspect-ratio:16/9;display:block;overflow:hidden}
+.f0{background-position:0 0}.f1{background-position:100% 0}.f2{background-position:0 100%}.f3{background-position:100% 100%}
+.monitor8 time{position:absolute;left:3%;top:4%;font:clamp(12px,1.4vw,18px) monospace;background:#07120f88;padding:3px 8px;color:white}
+.monitor8{cursor:crosshair}
+.spot{position:absolute;transform:translate(-50%,-50%);border:2px solid transparent;background:transparent;cursor:crosshair;padding:0;border-radius:50%}
+.spot.circled{border:3px solid #ffb15c;box-shadow:0 0 4px black}
+.frames{gap:6px;flex-wrap:nowrap}
+.frames button{padding:4px;width:24%;text-align:center;font:clamp(12px,1vw,15px)/1.9 monospace}
+.sel,.sel:hover{background:#263433;border-color:var(--gold);color:#ffdc9e}
+.mini{font:14px "Microsoft YaHei",sans-serif;border:0;color:#c1d5c7;padding:4px 7px}
+.marked,.options8,.stack8{display:grid;gap:7px;margin:12px 0}
+.marked button,.options8 button,.stack8 button,.work nav button{padding:9px 14px;line-height:1.55}
+.marked button{font-size:14px;text-align:left;border-left:2px solid var(--gold)}
+.stack8 b{color:var(--gold);font-weight:400}
+#personal{display:block;width:100%;min-height:180px;background:#081919cf;border:1px solid var(--rule);color:#fff5d6;font:inherit;padding:16px;resize:vertical}
+#notice{z-index:4}
+@media(max-width:810px){
+  .work{grid-template-columns:minmax(0,1fr)}
+  .work aside{padding:0;border:0}
+  .stops{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .stops button{padding:11px;min-height:142px}
+  .stops h2{font-size:20px}
+  .stops span{font-size:13px}
+  .titleRow nav{margin:0;flex-wrap:nowrap}
+  .titleRow button{width:auto;font-size:14px;padding:7px 10px}
+  .titleRow h1{font-size:32px}
+  body[data-scene=gao]:before,body[data-scene=mic]:before{background:linear-gradient(180deg,#01171d55,#0715183b 21%,#071518f5 55%),var(--scene) 79% top / auto 60vh no-repeat}
+  body[data-scene=gao] .scene8,body[data-scene=mic] .scene8{padding-top:19vh}
+  .cover8 nav{gap:7px;margin-top:15px}
+  .cover8 p{font-size:15px;margin:9px 0}
+  .cover8 h1{margin:6px 0}
+  .scene8 blockquote{margin:14px 0}
+}
+@media(prefers-reduced-motion:no-preference){.work,.scene8,.stops{animation:fade .24s ease-out}}
+.recorder8{background:#051317e8;border:1px solid var(--rule);padding:12px 16px;margin:14px 0}
+.recorder8 svg{display:block;fill:#bfcda8;margin:8px 0 0;width:100%}
+.recorder8 #seek8{width:100%;margin:0}
+.recorder8 button{font-size:14px;padding:5px 9px;margin-right:6px}
+#caption8{font:17px KaiTi,serif;color:var(--gold)}
+.work label:has(#shift8){display:flex;align-items:center;gap:10px}
+.work #shift8{flex:1;min-width:0;width:auto}
+@media(max-width:560px){#caption8{display:block;margin-top:10px}}

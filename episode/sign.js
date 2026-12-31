@@ -461,7 +461,7 @@ function ending(){
     '<p>签名原用于试餐。'+(g.order?'附高振海的换页签批。':'谁下了换页指令，待核。')+(g.clerk?'吴桂兰经手装订。':'经手人仍待核查。')+'</p>'+
     '<p>'+['车辆线索另案续查。','已扣下肇事车辆，暂未指认驾驶人。','物检和连续录像把高振海放在驾驶位上。碰撞是否出于故意，仍待调查。'][g.car]+(g.copies?'听见你说“原件一直在库里”，吴桂兰这才松开攥着的床单。':g.bag?'找回的牛皮袋里只有复印件。':'')+'</p>'+
     '<div class="tag">2005 年 11 月　/　最后一次调卷</div><p>'+(g.index?'许明带来南线寄存处的柜号卡。封签上写着 C-17。':'西仓补偿申请送到了出纳科。附件上，还是那些名字。')+'</p>'+
-    '<nav>'+btn('进入终章 →','finale','primary')+btn('重返现场','back')+btn('回片名','home')+'</nav></div></div>');
+    '<nav>'+btn('进入第八集 · 终章 →','finale','primary')+btn('重返现场','back')+btn('回片名','home')+'</nav></div></div>');
   score.currentTime=0;score.play().catch(()=>{});if(g.told&&g.wrote)read(173);
 }
 function act(id){

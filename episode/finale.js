@@ -13,36 +13,35 @@ function collect(){
       {plan:s.plan,receipt:s.receipt},{detail:s.detail,private:s.private},
       {result:s.result,trail:s.trail,protect:s.protect}
     ][i];
-    if(i===4)return {press:s.public,trail:s.closedTrail,swap:s.closedSwap,basis:s.closedBasis,money:s.closedMoney};
+    if(i===4)return {press:s.public,trail:s.closedTrail,swap:s.closedSwap,basis:s.closedBasis,money:s.closedMoney,nine:s.closedNine};
     return s.closed||{};
   });
 }
 let run=read(key),timer;
 const rain=new Audio('rain.mp3');
 rain.loop=true;rain.volume=.38;
-document.querySelector('#sound').onclick=async e=>{
-  if(!rain.paused){rain.pause();e.target.textContent='环境声';return}
-  try{await rain.play();e.target.textContent='关闭雨声'}catch{tell('雨声未载入，可继续阅读。')}
-};
+eighth.soundButton();
 function tell(t){clearTimeout(timer);notice.textContent=t;timer=setTimeout(()=>notice.textContent='',4500)}
 function save(){try{localStorage.setItem(key,JSON.stringify(run))}catch{tell('浏览器无法保存，请保持页面打开。')}}
 function show(img,html){
+  eighth.onShow(img);
   document.body.style.setProperty('--scene','url('+img+'.jpg)');
   story.innerHTML=html;notice.textContent='';window.scrollTo(0,0);
 }
 const btn=(id,t,primary=false)=>'<button data-op="'+id+'" class="'+(primary?'primary':'')+'">'+t+'</button>';
 const back=()=>btn('desk','回到交接桌');
 const remaining=()=>3-run.calls.length;
-function openCase(){
+function openCase(full=!!run.eight){
   run={files:collect(),calls:[],findings:[]};
-  save();desk();
+  if(full)run.eight=eighth.create();
+  save();if(full)return eighth.intro();desk();
 }
 function brief(){
-  show('office','<section><small>2005 年 11 月 28 日　 /　 清江　06:40</small><h1>请把这一页翻过来</h1>'+
+  show('gao','<section class="scene8 cover8"><small>第八集　 /　 2005 年 11 月 28 日　 /　 清江　06:40</small><h1>请把这一页翻过来</h1>'+
     '<blockquote>“你去问他们。哪个名字是假的？”</blockquote><p>高振海拧好钢笔帽。隔着玻璃，出纳科的人举起一张付款单。西仓拆迁补偿，1280 万元，上午九点划给宏达贸易。</p>'+
-    '<p>桌上摊着六年的交接簿。三组外勤各能赶在拨款前取回一份缺失的材料。已经移交的原件、能回电话的证人，都能省下一趟。阅读和质证不限时。</p>'+
+    '<p>失踪六年的录像带，今早从南线寄存处送了回来。封条还在。陈素芬想看看，丈夫走上水塔的时候，身后还有谁。</p>'+
     '<p>已找到 '+collect().filter(Boolean).length+' / 7 份结案卷。缺卷也能开案。终章开始后，此次采用的笔录固定不变。</p><nav>'+
-    btn('open','翻开交接簿',true)+'<a class="link" href="sign.html">返回第七集</a></nav></section>');
+    btn('begin','进入第八集 · 现场调查',true)+btn('open','快速复核')+'<a class="link" href="sign.html">返回第七集</a></nav></section>');
 }
 function files(){
   const [a,b,c,d,e,f,g={}]=run.files.map(x=>x||{});
@@ -113,12 +112,12 @@ function files(){
       choices:['同样的做法，委托人都是陈志强','分别记明冒发者，代笔委托人待查','两次都是本人自愿离开'],
       correct:1,hint:'网吧录像能看到键盘前的人。递钱的人也在画面里吗？',
       reply:consent?'小满在摘要上改了一句话。“别写我被发现。我是自己喊到人的。”':'你把两份笔录分别装袋。小满家的门牌没有进入公开稿。',
-      result:'两次冒发分别查实。陈志强的锁门指令附卷，许明案继续追查付钱的人。'
+      result:'两次冒发分别查实。陈志强的锁门指令附卷，'+(run.eight?.phone==='zhou'?'孙德明签付代笔费的凭证随许明案移交。':'许明案继续追查付钱的人。')
     }
   ];
   return {leads,cases,consent,canAsk};
 }
-const ready=item=>item.ready||run.calls.includes(item.id);
+const ready=item=>item.ready||run.calls.includes(item.id)||run.eight?.evidence.includes(item.id);
 function revisions(){
   const latest=collect();
   const changed=latest.flatMap((v,i)=>JSON.stringify(v)===JSON.stringify(run.files[i]??null)?[]:['一二三四五六七'[i]]);
@@ -127,23 +126,23 @@ function revisions(){
 function desk(){
   const {cases,leads}=files();
   show('office','<small>清江刑侦科　 /　 交接簿　　可派外勤 '+remaining()+' 组</small><h1>九点以前</h1>'+revisions()+
-    '<section><details '+(!run.calls.length&&!run.findings.length?'open':'')+'><summary>六年里的决定　 /　 查看各集移交记录</summary>'+
+    '<nav>'+(run.eight?eighth.keyBtn('hub','去现场调查','primary'):btn('expand','进入第八集 · 现场调查'))+'</nav><section><details '+(!run.eight&&!run.calls.length&&!run.findings.length?'open':'')+'><summary>六年里的决定　 /　 查看各集移交记录</summary>'+
     leads.map((t,i)=>'<div class="row"><a href="'+urls[i]+'.html">第'+'一二三四五六七'[i]+'集 ↗</a>'+(run.files[i]?t:'没有结案卷，可在本次复核中补查。')+'</div>').join('')+'</details></section>'+
     '<div class="grid">'+cases.map((c,i)=>{
       const need=c.items.filter(x=>!ready(x)).length;
-      return '<button data-op="case-'+i+'" style="--photo:url('+c.img+'.jpg)"><small>0'+(i+1)+'　'+(run.findings.includes(i)?'拟移交':need?'缺 '+need+' 份材料':'可以质证')+'</small><h2>'+c.title+'</h2><span>'+c.items.map(x=>(ready(x)?'✓ ':'○ ')+x.source).join('　')+'</span></button>';
+      return '<button data-op="case-'+i+'" style="--photo:url('+c.img+'.jpg)"><small>0'+(i+1)+'　'+(run.findings.includes(i)?'拟移交':i===0&&run.eight&&!eighth.valid()?'待现场复核':need?'缺 '+need+' 份材料':'可以质证')+'</small><h2>'+c.title+'</h2><span>'+c.items.map(x=>(ready(x)?'✓ ':'○ ')+x.source).join('　')+'</span></button>';
     }).join('')+'</div><nav>'+btn('draft','审阅移交稿　'+run.findings.length+' / 4',true)+btn('restart','重新调卷')+'</nav>');
 }
 function interview(i){
   const c=files().cases[i],done=run.findings.includes(i);
   show(c.img,'<section><small>复核 0'+(i+1)+'　 /　 '+c.who+'　　可派外勤 '+remaining()+' 组</small><h1>'+c.title+'</h1><blockquote>'+c.quote+'</blockquote>'+
-    c.items.map((x,j)=>ready(x)?'<div class="paper"><b>'+x.source+'　 /　'+(x.ready?'循旧卷核回':'本次补调')+'</b><p>'+x.body+'</p></div>':
+    c.items.map((x,j)=>run.eight&&i===0&&!ready(x)?'<div class="row">'+x.source+'　/　可在现场核查</div>':ready(x)?'<div class="paper"><b>'+x.source+'　 /　'+(x.ready?'循旧卷核回':'本次补调')+'</b><p>'+(x.id==='tape'&&run.eight&&!run.eight.scope?'原带封签 68。请先完成圈证与现场复测。':x.body)+'</p></div>':
     '<div class="row">'+(remaining()?btn('fetch-'+i+'-'+j,x.trip+'　 /　派一组'):'外勤已全部出发，暂缺'+x.source)+' </div>').join('')+
-    (done?'<blockquote>'+c.reply+'</blockquote><p>'+c.result+'</p>':c.items.every(ready)?'<p>'+c.question+'</p><nav>'+c.choices.map((x,j)=>btn('answer-'+i+'-'+j,x)).join('')+'</nav>':'<p>材料未齐，可以将这一项留待复核。</p>')+
+    (done?'<blockquote>'+c.reply+'</blockquote><p>'+c.result+'</p>':run.eight&&i===0&&!eighth.valid()?eighth.requirements():c.items.every(ready)?'<p>'+c.question+'</p><nav>'+c.choices.map((x,j)=>btn('answer-'+i+'-'+j,x)).join('')+'</nav>':'<p>材料未齐，可以将这一项留待复核。</p>')+
     '<nav>'+back()+(done?btn('defer-'+i,'暂缓这项结论')+btn('draft','审阅移交稿'):'')+'</nav></section>');
 }
 const pending=[
-  '水塔案仍在复核，不能认定致伤者。','未能及时提交换页证据。1280 万元按原申请拨出，后续需追查流向。',
+  '本次移交未纳入水塔卷。死因复核中。','未能及时提交换页证据。1280 万元按原申请拨出，后续需追查流向。',
   '180 万元采购事项留待补查，本次未启动追缴。','两起发帖事件沿用各自原卷，未完成跨案复核。'
 ];
 function canQuestion(){
@@ -172,6 +171,7 @@ function draft(){
   const {cases,consent,canAsk}=files();
   show('press','<section><small>08:48　 /　 传真室</small><h1>最后一遍校样</h1><p>许明把笔递给你。“标题还空着。要不要让他们自己说？”</p>'+
     cases.map((c,i)=>'<div class="row"><small>'+c.title+'</small><br>'+(run.findings.includes(i)?c.result:'待查　·　'+(i===1?'若现在签字，拆迁款将照常拨出。':'本次不追加结论。'))+'</div>').join('')+
+    (run.eight?eighth.summary():'')+
     (canQuestion()?(run.questioned?'<blockquote>陈志强盯着签收日期。“那天厂里让我给工人算补偿。我拿到的名单，第一页已经换过了。”</blockquote><p>补录签收时间。是否参与策划碰撞，另查。</p>':btn('question','调出 46 号送达联，回访副驾陈志强')):'')+
     (run.joined?'<blockquote>高振海第一次没有接话。他把两张纸叠齐，把自己的签名压在了最下面。</blockquote><p>宏达代持协议与转款指令随经济案移交。</p>':
     run.findings.includes(1)&&run.findings.includes(2)?btn('confront','出示两卷里的宏达凭证，追问高振海',true):'')+
@@ -187,21 +187,26 @@ function approval(){
 }
 function studio(){
   const first=run.files[0]||{};
-  show('faces','<section><small>清江电台　 /　 录音室 B</small><h1>这次谁来念？</h1><blockquote>沈默　“以前我总说，下面这封信，我替大家念。”</blockquote>'+
+  show(run.eight?'mic':'faces','<section class="scene8"><small>清江电台　 /　 录音室 B</small><h1>这次谁来念？</h1><blockquote>沈默　“以前我总说，下面这封信，我替大家念。”</blockquote>'+
     '<p>他把麦克风推到陈素芬面前。'+(first.answer==='direct'?'她从钱包里掏出那张写着 22:35 的纸。“这回也把没查清楚的地方念出来。”':first.answer==='gentle'?'她把值班簿的复印件压在话筒底下。“先让我谢谢那个跑过去的人。”':'她试了两次，才把椅子挪到合适的高度。')+'</p>'+
-    '<p>“我普通话不好。”　“没事。”</p><nav>'+btn('record','●　按下录音键',true)+btn('draft','回看清样')+'</nav></section>');
+    '<p>“我普通话不好。”　“没事。”</p>'+(run.eight?eighth.broadcast():'')+'<nav>'+btn('record','●　按下录音键',true)+btn('draft','回看清样')+'</nav></section>');
 }
 function ending(){
   const {cases,consent}=files();
   const [tower,page,money,posts]=cases.map((_,i)=>run.findings.includes(i));
   const [a,b,c,d,e,f,g={}]=run.files.map(x=>x||{});
   const complete=run.joined&&tower&&posts;
-  const title=complete?(run.public?'请把这一页翻过来':'只录给你听'): run.joined?'藏在登记人背后的人':tower&&page&&money&&posts?(run.public?'他们自己的声音':'封存的四份原件'):
+  const s=run.eight;
+  const title=s&&run.public&&s.air==='radio'&&tower?'作废带上的签名':
+    s&&run.public&&s.air==='page'&&page?'淡一点':
+    s&&run.public&&s.air==='girl'&&posts&&consent?'二十七秒的留白':
+    s?.echo&&tower&&s.motive&&complete&&run.public?'没有剪掉的五秒':s?.echo&&tower&&!page?'最后那张交验联':s?.phone==='qin'&&s.line&&!tower?'有人替他开了灯':s?.phone==='zhou'&&posts&&!tower?'第三个信封':complete?(run.public?'请把这一页翻过来':'只录给你听'): run.joined?'藏在登记人背后的人':tower&&page&&money&&posts?(run.public?'他们自己的声音':'封存的四份原件'):
     tower&&page?'水塔下的第二页':page&&money?'两张不同的回单':page?'九点差一分':tower?'栏杆之外':money?'旧机器的新发票':posts?'请别替我报平安':'明天再来';
-  show(run.public?'tower':'office','<section><small>清江档案　 /　 全剧终　　'+(run.public?'电台更正':'内部移交')+'</small><h1>'+title+'</h1>'+revisions()+
+  show(run.public?(s?'mic':'tower'):'office','<section class="scene8"><small>清江档案　 /　 全剧终　　'+(run.public?'电台更正':'内部移交')+'</small><h1>'+title+'</h1>'+revisions()+
     (run.public?'<blockquote>“那，开着了？我叫陈素芬。宋明远是我爱人。那天他去厂里，是去上夜班的。”</blockquote><p>窗外一列车开过去。她停了一下。沈默的手伸向推子，又收了回来。</p>':
       complete?'<blockquote>“不播也好。这盘带子，让我带回家吧。”</blockquote><p>沈默拔掉通往总控室的线，给陈素芬留了一盘空白带。她想了半天，开口只说了一句：“老宋，那笔钱赶在九点前拦下了。”</p><p>她用铅笔把磁带倒回开头。六年前，她在刑侦科的走廊等别人告诉她丈夫最后去了哪儿。这一次，她带走了自己的声音。</p>':
       '<blockquote>“我能自己留一份吗？”</blockquote><p>陈素芬把家属回执对折两次，放进装着旧饭票的钱包。电台那晚照常放了音乐。</p>')+
+    (s?eighth.after():'')+
     '<div class="paper"><b>次日　 /　 交接回执</b>'+cases.map((x,i)=>'<p>'+ (run.findings.includes(i)?x.result:pending[i])+'</p>').join('')+'</div>'+
     (run.joined?'<p>高振海以实际受益人身份被并案调查。孙德明代持、陈志强经办，分别列卷。经济案的材料没有被写成水塔案的定论。</p>':page&&money?'<p>两笔款项都指向宏达。实际受益人还没有写进这次报告。</p>':'')+
     (run.files[0]?'<p>'+(a.backup?'当年转存的监听带还在。陆建军的换播操作有了独立旁证。':'陆建军当年的换播仍以试音带与输出纸带为据。')+'他是否预知水塔上的袭击，仍待调查。</p>':'')+
@@ -209,19 +214,27 @@ function ending(){
     (c.detail?'<p>'+({scrap:'小满把当年那张纸条要了一份复印件，夹进父亲的电脑说明书。',admit:'赵大勇在放音笔录末尾补了一句。“门里那孩子听出来了。”',move:'老李还记得那天的菜价。外勤走后，他把门口的椅子搬回楼道。'})[c.detail]+'</p>':'')+
     (d.result?'<p>'+(d.result==='full'?'六张银行回单保留了第一次移交时的骑缝章。':d.result==='authors'?'当年分开的两份发帖笔录各自归档。':'救援报告的第一行仍是“林家三人平安”。')+'</p>':'')+
     (run.files[4]?'<p>'+(e.press?'许明把清运工带来的旧照片寄回去。信封上没印报社的名字。':'当年的清运材料留在内部，报纸上没有刊出寄存地址。')+'</p>':'')+
-    (run.files[5]?'<p>'+(run.public&&posts&&consent?'收音机里传出小满亲自改过的最后一句。“我是自己喊到人的。”':f.hidden?'小满的旧帖没有再次见报。':'那张附件仍挂在旧主页上。林家没有接这次回访电话。')+'</p>':'')+
+    (run.files[5]?'<p>'+(run.public&&posts&&consent&&(!s||s.air==='girl')?'收音机里传出小满亲自改过的最后一句。“我是自己喊到人的。”':f.hidden?'小满的旧帖没有再次见报。':'那张附件仍挂在旧主页上。林家没有接这次回访电话。')+'</p>':'')+
     (run.questioned&&canQuestion()?'<p>陈志强在 3 月 9 日的签收记录推翻了他在车上才第一次听说换页的说法。办案人把这张送达联夹在了车祸卷和处置卷之间。</p>':'')+
     (run.files[6]?'<p>'+(g.told&&g.wrote?'吴桂兰自己写的第一页留在了卷首。':g.told?'吴桂兰的口述记录单独封存。':'当年签过字的工人拿到了试餐联的复印件。')+(g.copies?'两份保管记录一起归档。吴桂兰把那张写着“原件安全”的回电条，夹在了四十三个名字后面。':g.bag?'从车里追回的那一袋副本，也一并交到了物证室。':'')+(g.car===2?'路口车祸另立案卷，驾驶人已经查实，碰撞意图仍待调查。':g.car===1?'交警还在核对驾驶位。':'路口案仍在调查。')+'</p>':'')+
-    '<nav>'+btn('desk','重审本次卷宗')+btn('restart','重新调卷')+'<a class="link" href="index.html">回到第一集</a></nav></section>');
+    '<nav>'+(!s?btn('expand','进入第八集 · 现场调查',true):'')+btn('desk','重审本次卷宗')+btn('restart','重新调卷')+'<a class="link" href="index.html">回到第一集</a></nav></section>');
+  if(s)eighth.finish();
 }
 story.onclick=event=>{
+  const ext=event.target.closest('[data-e]');if(ext)return eighth.act(ext.dataset.e);
   const el=event.target.closest('[data-op]');if(!el)return;
   const [op,x,y]=el.dataset.op.split('-'),i=Number(x),j=Number(y);
   switch(op){
     case 'update':case 'restart':
       if(!confirm('按最新七集结案卷重新开始终章？只替换终章记录。'))return;
       return openCase();
-    case 'open':return openCase();
+    case 'begin':return openCase(true);
+    case 'expand':
+      if(run.findings.includes(0)&&!confirm('进入现场调查后，水塔卷需要重新质证。已调材料和其他三卷的意见会保留。继续吗？'))return;
+      run.eight=eighth.create();run.done=false;
+      run.findings=run.findings.filter(i=>i!==0);
+      return eighth.intro();
+    case 'open':return openCase(false);
     case 'desk':run.done=false;save();return desk();
     case 'case':return interview(i);
     case 'defer':
@@ -229,6 +242,7 @@ story.onclick=event=>{
       if(i===1||i===2)run.joined=false;
       if(i===1)run.questioned=false;
       if(i===3)run.approved=false;
+      if(run.eight)run.eight.air='family';
       save();return desk();
     case 'fetch':{
       const item=files().cases[i].items[j];
@@ -237,7 +251,7 @@ story.onclick=event=>{
     }
     case 'answer':{
       const c=files().cases[i];
-      if(!c.items.every(ready))return;
+      if(!c.items.every(ready)||(i===0&&run.eight&&!eighth.valid()))return;
       if(j!==c.correct)return tell(c.hint);
       if(!run.findings.includes(i))run.findings.push(i);
       save();return interview(i);
@@ -245,18 +259,19 @@ story.onclick=event=>{
     case 'question':return questionChen();
     case 'questionCar':return tell('副驾位置可以确定，同车前说过什么还没有证据。');
     case 'questionPaper':return tell('两只纸袋已经核过。车内没有试餐原件。');
-    case 'questionReceipt':if(canQuestion()){run.questioned=true;save()}return draft();
+    case 'questionReceipt':if(canQuestion()){run.questioned=true;save()}draft();if(run.eight)eighth.speak(201);return;
     case 'confront':return confront();
     case 'wrong':return tell('资金去向能证明受益关系。水塔上发生的事需要独立证据。');
     case 'join':run.joined=true;save();return draft();
     case 'draft':return draft();
-    case 'ask':return approval();
+    case 'ask':approval();if(run.eight)eighth.speak(195);return;
     case 'approve':run.approved=true;save();return draft();
-    case 'radio':return studio();
+    case 'radio':studio();if(run.eight)eighth.speak(197);return;
     case 'record':case 'seal':
       run.public=op==='record';run.done=true;save();return ending();
   }
 };
 if(!run.files)brief();
 else if(run.done)ending();
+else if(run.eight)eighth.hub();
 else desk();
