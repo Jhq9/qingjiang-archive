@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>清江档案：1998-2005 | 档案 02《2003年：回帖人已注销》</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- 开机引导遮罩 -->
+  <div id="boot-screen" class="boot-screen">
+    <div class="boot-box">
+      <div class="boot-logo">QINGJIANG ARCHIVE OS <span>Build 2003.07</span></div>
+      <div class="boot-log" id="boot-log">
+        <p>&gt; 正在挂载旧货市场回收硬盘 [HD-02: 红梅家属院_402]...</p>
+        <p>&gt; 检测到文件系统：FAT32 (部分扇区受损，需通过关键词检索恢复)</p>
+        <p>&gt; 已自动恢复 3 份表层文档，11 份深层档案处于未索引状态</p>
+        <p>&gt; 警告：请勿轻信单一线索。本系统启用【三联锁定】结案校验。</p>
+      </div>
+      <button id="btn-enter-desktop" class="xp-btn primary">进入取证桌面</button>
+    </div>
+  </div>
+
+  <!-- WinXP 桌面主体 -->
+  <div id="desktop" class="desktop">
+    <!-- 顶部状态条（轻微赛博刑侦提示） -->
+    <div class="case-banner">
+      <span>当前卷宗：<strong>档案 02《2003年：回帖人已注销》</strong></span>
+      <span id="progress-indicator">已发掘档案：3 / 14</span>
+      <span id="locked-groups-indicator">推理锁定：0 / 3 组</span>
+    </div>
+
+    <!-- 桌面图标列 -->
+    <div class="desktop-icons">
+      <div class="desktop-icon" data-open="search">
+        <div class="icon-glyph">🔍</div>
+        <div class="icon-label">硬盘检索器</div>
+      </div>
+      <div class="desktop-icon" data-open="bbs">
+        <div class="icon-glyph">🌐</div>
+        <div class="icon-label">清江热线BBS</div>
+      </div>
+      <div class="desktop-icon" data-open="files">
+        <div class="icon-glyph">📁</div>
+        <div class="icon-label">已恢复档案</div>
+      </div>
+      <div class="desktop-icon" data-open="decrypt">
+        <div class="icon-glyph">🔐</div>
+        <div class="icon-label">加密文件库</div>
+      </div>
+      <div class="desktop-icon" data-open="notebook">
+        <div class="icon-glyph">📝</div>
+        <div class="icon-label">侦探笔记本</div>
+      </div>
+      <div class="desktop-icon highlight" data-open="deduction">
+        <div class="icon-glyph">⚖️</div>
+        <div class="icon-label">结案推理板</div>
+      </div>
+    </div>
+
+    <!-- 窗口层 -->
+    <div id="windows-layer" class="windows-layer">
+      <!-- 1. 硬盘检索器窗口 -->
+      <div class="xp-window" id="win-search" style="top: 48px; left: 115px; width: 640px; height: 470px;">
+        <div class="xp-titlebar" data-drag="win-search">
+          <div class="title-left"><span>🔍</span> 清江硬盘深度检索器 v1.4</div>
+          <div class="title-btns">
+            <button class="win-btn min" data-min="win-search">_</button>
+            <button class="win-btn close" data-close="win-search">×</button>
+          </div>
+        </div>
+        <div class="xp-body search-body">
+          <div class="search-bar-row">
+            <input type="text" id="search-input" class="xp-input" placeholder="输入从线索中发现的人名、网名、IP、地点、事件关键词..." />
+            <button id="btn-do-search" class="xp-btn primary">检索硬盘</button>
+          </div>
+          <div class="search-tips">
+            提示：直接点击文档里高亮的词，或手动输入人名/门牌号/IP地址进行深层检索。例如试试搜索 <code>402</code> 或 <code>夏夜听风</code>。
+          </div>
+          <div id="search-status" class="search-status">等待输入检索关键词...</div>
+          <div id="search-results" class="search-results"></div>
+        </div>
+      </div>
+
+      <!-- 2. 清江热线 BBS 复古浏览器 -->
+      <div class="xp-window" id="win-bbs" style="top: 64px; left: 165px; width: 760px; height: 540px;">
+        <div class="xp-titlebar" data-drag="win-bbs">
+          <div class="title-left"><span>🌐</span> Internet Explorer - 清江热线 BBS (2003离线镜像)</div>
+          <div class="title-btns">
+            <button class="win-btn min" data-min="win-bbs">_</button>
+            <button class="win-btn close" data-close="win-bbs">×</button>
+          </div>
+        </div>
+        <div class="ie-toolbar">
+          <span>地址(D):</span>
+          <input type="text" id="bbs-url" class="ie-url" readonly value="http://bbs.qingjiang.net/thread-20030714.html" />
+          <select id="bbs-thread-select" class="xp-select"></select>
+        </div>
+        <div class="xp-body bbs-body" id="bbs-content"></div>
+      </div>
+
+      <!-- 3. 已恢复档案浏览器 -->
+      <div class="xp-window" id="win-files" style="top: 85px; left: 210px; width: 720px; height: 500px;">
+        <div class="xp-titlebar" data-drag="win-files">
+          <div class="title-left"><span>📁</span> 我的电脑 \ 已恢复档案</div>
+          <div class="title-btns">
+            <button class="win-btn min" data-min="win-files">_</button>
+            <button class="win-btn close" data-close="win-files">×</button>
+          </div>
+        </div>
+        <div class="xp-body files-layout">
+          <div class="files-sidebar" id="files-list"></div>
+          <div class="files-viewer" id="files-viewer">
+            <div class="empty-state">请从左侧选择一份已发现的档案查看详情。</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. 社工加密文件库 -->
+      <div class="xp-window" id="win-decrypt" style="top: 100px; left: 250px; width: 620px; height: 460px;">
+        <div class="xp-titlebar" data-drag="win-decrypt">
+          <div class="title-left"><span>🔐</span> WinRAR / 本地加密文件库</div>
+          <div class="title-btns">
+            <button class="win-btn min" data-min="win-decrypt">_</button>
+            <button class="win-btn close" data-close="win-decrypt">×</button>
+          </div>
+        </div>
+        <div class="xp-body decrypt-body" id="decrypt-list"></div>
+      </div>
+
+      <!-- 5. 侦探笔记本 -->
+      <div class="xp-window" id="win-notebook" style="top: 110px; left: 560px; width: 420px; height: 480px;">
+        <div class="xp-titlebar" data-drag="win-notebook">
+          <div class="title-left"><span>📝</span> 侦探笔记本 (自动保存)</div>
+          <div class="title-btns">
+            <button class="win-btn min" data-min="win-notebook">_</button>
+            <button class="win-btn close" data-close="win-notebook">×</button>
+          </div>
+        </div>
+        <div class="xp-body notebook-body">
+          <div class="note-section-title">已收集线索摘录（点击任意档案里的“记入笔记”）：</div>
+          <div id="pinned-clues" class="pinned-clues"></div>
+          <div class="note-section-title">自由推理草稿：</div>
+          <textarea id="free-notes" class="free-notes" placeholder="在这里记录你的时间线、IP比对、人物关系和密码猜想..."></textarea>
+        </div>
+      </div>
+
+      <!-- 6. 结案推理板（三联锁定 + 多结局） -->
+      <div class="xp-window" id="win-deduction" style="top: 52px; left: 190px; width: 760px; height: 560px;">
+        <div class="xp-titlebar" data-drag="win-deduction">
+          <div class="title-left"><span>⚖️</span> 清江市刑侦支队 · 结案推理校验系统</div>
+          <div class="title-btns">
+            <button class="win-btn min" data-min="win-deduction">_</button>
+            <button class="win-btn close" data-close="win-deduction">×</button>
+          </div>
+        </div>
+        <div class="xp-body deduction-body">
+          <div class="deduction-rules">
+            <strong>【三联锁定规则】</strong> 每组包含 3 项核心推论。点击“校验本组”时，<strong>必须本组 3 项全部正确</strong>才会锁定通过，杜绝瞎蒙试错！你也可以随时点击底部“提交结案报告”，但草率结案将触发不同的错误结局。
+          </div>
+          <div id="deduction-groups"></div>
+          <div class="deduction-footer">
+            <button id="btn-submit-case" class="xp-btn danger">提交最终结案报告</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 结局弹窗 -->
+    <div id="ending-modal" class="ending-modal hidden">
+      <div class="ending-card">
+        <div id="ending-badge" class="ending-badge"></div>
+        <h2 id="ending-title"></h2>
+        <div id="ending-text" class="ending-text"></div>
+        <div id="ending-stats" class="ending-stats"></div>
+        <div class="ending-actions">
+          <button id="btn-close-ending" class="xp-btn primary">返回桌面继续深挖</button>
+          <button id="btn-reset-game" class="xp-btn">重置本案进度</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 底部 WinXP 任务栏 -->
+    <div class="taskbar">
+      <button id="start-btn" class="start-btn"><span>⊞</span> 开始</button>
+      <div id="taskbar-items" class="taskbar-items"></div>
+      <div class="taskbar-tray">
+        <span class="tray-icon" title="本地离线镜像模式">🖴</span>
+        <span id="tray-clock">2003-07-22 23:14</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 提示 Toast -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="data/case02.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
